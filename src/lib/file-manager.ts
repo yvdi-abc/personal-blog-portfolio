@@ -15,12 +15,19 @@ export class FileManager {
    */
   async readFile(filePath: string): Promise<string> {
     if (this.isProduction && this.githubClient) {
-      const result = await this.githubClient.getFile(filePath);
-      return result.content;
-    } else {
-      const fullPath = path.join(process.cwd(), filePath);
-      return await fs.readFile(fullPath, 'utf-8');
+      try {
+        const result = await this.githubClient.getFile(filePath);
+        return result.content;
+      } catch (error) {
+        // Static generation must remain available when the optional GitHub
+        // content credentials are missing, expired, or rate limited. The
+        // repository snapshot contains the same data and is safe to read.
+        console.warn(`GitHub read failed for ${filePath}, using bundled data`, error);
+      }
     }
+
+    const fullPath = path.join(process.cwd(), filePath);
+    return await fs.readFile(fullPath, 'utf-8');
   }
 
   /**

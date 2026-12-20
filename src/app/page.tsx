@@ -13,6 +13,7 @@ import ProjectsBlock from "@/components/ProjectsBlock";
 import FriendsBlock from "@/components/FriendsBlock";
 import TimelineBlock from "@/components/TimelineBlock";
 import ContactBlock from "@/components/ContactBlock";
+import { HomeAnimationWrapper, HomeSection } from "@/components/HomeAnimationWrapper";
 import { getAlbums, getChatters, getPhotoCount, getProjects } from "@/lib/content-repository";
 import { getAllPosts } from "@/lib/posts";
 
@@ -29,65 +30,83 @@ export default async function Home() {
   const realPhotoCount = getPhotoCount(albums);
 
   return (
-    <div className="min-h-screen relative pb-32">
-      <div className="w-full max-w-6xl mx-auto mt-24 sm:mt-28 px-4 sm:px-6 lg:px-10 relative z-10">
+    <div className="home-shell min-h-screen relative pb-32">
+      <div className="w-full max-w-6xl mx-auto mt-20 sm:mt-24 px-4 sm:px-6 lg:px-10 relative z-10">
+        <div className="home-intro mb-7 sm:mb-9">
+          <div className="home-kicker"><span className="home-kicker-dot" /> PERSONAL SPACE / 2026</div>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="home-title">把日常整理成<br className="sm:hidden" /> 可以漫游的地方。</h1>
+              <p className="home-subtitle">文章、照片、音乐和正在发生的想法，都从这里出发。</p>
+            </div>
+            <div className="home-status" aria-label="站点状态"><span className="home-status-dot" /> OPEN FOR EXPLORATION</div>
+          </div>
+        </div>
         <SearchBar posts={allPosts} />
 
-        <div className="flex flex-col gap-4 w-full mt-6">
-
+        <HomeAnimationWrapper>
           {/* 第一行：个人信息 + 播放器 */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-            <div className="col-span-1 lg:col-span-7">
-              <ProfileCard postCount={allPosts.length} chatterCount={chatterCount} photoCount={realPhotoCount} />
+          <HomeSection>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
+              <div className="col-span-1 lg:col-span-7">
+                <ProfileCard postCount={allPosts.length} chatterCount={chatterCount} photoCount={realPhotoCount} />
+              </div>
+              <div className="col-span-1 lg:col-span-5">
+                <CloudPlayer />
+              </div>
             </div>
-            <div className="col-span-1 lg:col-span-5">
-              <CloudPlayer />
-            </div>
-          </div>
+          </HomeSection>
 
           {/* 歌词栏 */}
-          <div className="w-full">
-            <LyricBar />
-          </div>
+          <HomeSection>
+            <div className="w-full">
+              <LyricBar />
+            </div>
+          </HomeSection>
 
           {/* 主内容区：照片墙 + 三个小组件（天气、日夜、背景）*/}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-            {/* 左侧：大照片墙 */}
-            <div className="col-span-1 lg:col-span-6">
-              <PhotoWallPreview albums={albums} />
-            </div>
+          <HomeSection>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
+              {/* 左侧：大照片墙 */}
+              <div className="col-span-1 lg:col-span-6">
+                <PhotoWallPreview albums={albums} />
+              </div>
 
-            {/* 右侧：三个功能小组件 */}
-            <div className="col-span-1 lg:col-span-6 grid grid-cols-3 gap-4">
-              <ThemeToggleBlock />
-              <WebcamModeBlock />
-              <WeatherWidget />
+              {/* 右侧：三个功能小组件 */}
+              <div className="col-span-1 lg:col-span-6 grid grid-cols-3 gap-4">
+                <ThemeToggleBlock />
+                <WebcamModeBlock />
+                <WeatherWidget />
+              </div>
             </div>
-          </div>
+          </HomeSection>
 
           {/* 文章和说说（左）+ 四个带图小组件（右）*/}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-            {/* 左侧：文章和说说 */}
-            <div className="col-span-1 lg:col-span-6 grid grid-cols-2 gap-4">
-              <LatestPostsCarousel posts={top5Posts} />
-              <LatestChatterCarousel chatters={chatters} />
-            </div>
+          <HomeSection>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
+              {/* 左侧：文章和说说 */}
+              <div className="col-span-1 lg:col-span-6 grid grid-cols-2 gap-4">
+                <LatestPostsCarousel posts={top5Posts} />
+                <LatestChatterCarousel chatters={chatters} />
+              </div>
 
-            {/* 右侧：四个带图的小组件 */}
-            <div className="col-span-1 lg:col-span-6 grid grid-cols-2 gap-4">
-              <ProjectsBlock projectCount={projects.length} />
-              <FriendsBlock />
-              <TimelineBlock />
-              <ContactBlock />
+              {/* 右侧：四个带图的小组件 */}
+              <div className="col-span-1 lg:col-span-6 grid grid-cols-2 gap-4">
+                <ProjectsBlock projectCount={projects.length} />
+                <FriendsBlock />
+                <TimelineBlock />
+                <ContactBlock />
+              </div>
             </div>
-          </div>
+          </HomeSection>
 
           {/* 站点仪表盘 */}
-          <div className="w-full">
-            <SiteDashboard />
-          </div>
-
-        </div>
+          <HomeSection>
+            <div className="w-full">
+              <SiteDashboard />
+            </div>
+          </HomeSection>
+        </HomeAnimationWrapper>
       </div>
     </div>
   );

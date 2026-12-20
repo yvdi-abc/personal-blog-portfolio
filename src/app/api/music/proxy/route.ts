@@ -29,14 +29,15 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // 直接返回响应体，使用流式传输而不是先缓冲到内存
-    return new NextResponse(response.body, {
-      status: response.status,
+    // Buffer the MP3 before returning it. This avoids browsers rejecting the
+    // chunked Edge response as an unsupported media source.
+    const audio = await response.arrayBuffer();
+    return new NextResponse(audio, {
+      status: 200,
       headers: {
-        'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg',
-        ...(response.headers.get('Content-Length') ? { 'Content-Length': response.headers.get('Content-Length')! } : {}),
-        ...(response.headers.get('Content-Range') ? { 'Content-Range': response.headers.get('Content-Range')! } : {}),
-        ...(response.headers.get('Accept-Ranges') ? { 'Accept-Ranges': response.headers.get('Accept-Ranges')! } : {}),
+        'Content-Type': 'audio/mpeg',
+        'Content-Length': String(audio.byteLength),
+        'Accept-Ranges': 'bytes',
         'Cache-Control': 'public, max-age=3600',
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, OPTIONS',

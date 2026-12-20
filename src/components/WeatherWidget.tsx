@@ -36,7 +36,8 @@ export default function WeatherWidget() {
             },
             async (error) => {
               // 定位失败，使用默认位置
-              console.warn('Geolocation error:', error);
+              // Location permission is optional. Keep the default weather
+              // state quiet when the browser declines the request.
               setLocationError(true);
               await fetchDefaultWeather();
             },

@@ -67,7 +67,7 @@ body {
 .dark .home-kicker, .dark .home-status { color: #7bd6c8; }
 .home-kicker { display: inline-flex; align-items: center; gap: .55rem; }
 .home-kicker-dot, .home-status-dot { width: 6px; height: 6px; border-radius: 999px; background: #14b8a6; box-shadow: 0 0 0 4px rgba(20,184,166,.12); }
-.home-title { max-width: 14ch; color: #143b38; font-family: var(--font-serif); font-size: clamp(2rem, 4.5vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; text-wrap: pretty; }
+.home-title { max-width: 18ch; color: #143b38; font-family: var(--font-serif); font-size: clamp(2rem, 4.5vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; text-wrap: pretty; }
 .dark .home-title { color: #ecfffb; }
 .home-subtitle { margin-top: .8rem; color: #6a8580; font-family: var(--font-sans); font-size: .9rem; line-height: 1.7; }
 .dark .home-subtitle { color: #9bb9b3; }
@@ -84,8 +84,11 @@ body {
 /* Keep the search accent inside the homepage palette. */
 .search-glow-before, .search-dark-border-before, .search-white-before, .search-border-before { background-image: conic-gradient(from 90deg, transparent, #14b8a6, transparent 24%, transparent 50%, #67e8d5, transparent 74%) !important; }
 .search-pink-mask { background: #14b8a6 !important; }
+#search-container input { background: rgba(7, 24, 25, .82) !important; border: 1px solid rgba(118, 225, 211, .16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.zi-fx > div:first-child { opacity: .14 !important; }
 
 @media (max-width: 640px) {
+  .home-title { max-width: 12ch; font-size: clamp(2rem, 10vw, 3rem); }
   .home-intro::after { margin-top: 1.15rem; }
   .home-status { align-self: flex-start; font-size: 9px; }
 }

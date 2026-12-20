@@ -73,7 +73,7 @@ export default async function Home() {
               </div>
 
               {/* 右侧：三个功能小组件 */}
-              <div className="col-span-1 lg:col-span-6 grid grid-cols-3 gap-4">
+              <div className="col-span-1 lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <ThemeToggleBlock />
                 <WebcamModeBlock />
                 <WeatherWidget />
@@ -85,13 +85,13 @@ export default async function Home() {
           <HomeSection>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
               {/* 左侧：文章和说说 */}
-              <div className="col-span-1 lg:col-span-6 grid grid-cols-2 gap-4">
+              <div className="col-span-1 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <LatestPostsCarousel posts={top5Posts} />
                 <LatestChatterCarousel chatters={chatters} />
               </div>
 
               {/* 右侧：四个带图的小组件 */}
-              <div className="col-span-1 lg:col-span-6 grid grid-cols-2 gap-4">
+              <div className="col-span-1 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <ProjectsBlock projectCount={projects.length} />
                 <FriendsBlock />
                 <TimelineBlock />

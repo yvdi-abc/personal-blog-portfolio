@@ -10,10 +10,12 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const range = request.headers.get('range');
     const response = await fetch(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
         'Referer': 'https://music.163.com/',
+        ...(range ? { Range: range } : {}),
       },
       // 添加信号超时
       signal: AbortSignal.timeout(15000),
@@ -29,9 +31,12 @@ export async function GET(request: NextRequest) {
 
     // 直接返回响应体，使用流式传输而不是先缓冲到内存
     return new NextResponse(response.body, {
-      status: 200,
+      status: response.status,
       headers: {
         'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg',
+        ...(response.headers.get('Content-Length') ? { 'Content-Length': response.headers.get('Content-Length')! } : {}),
+        ...(response.headers.get('Content-Range') ? { 'Content-Range': response.headers.get('Content-Range')! } : {}),
+        ...(response.headers.get('Accept-Ranges') ? { 'Accept-Ranges': response.headers.get('Accept-Ranges')! } : {}),
         'Cache-Control': 'public, max-age=3600',
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, OPTIONS',

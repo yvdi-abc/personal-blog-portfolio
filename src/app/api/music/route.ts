@@ -69,7 +69,9 @@ export async function GET(request: NextRequest) {
           artist: artistName,
           cover: song.album?.picUrl || '',
           url: proxyUrl,
-          fallbackUrl: musicUrl, // 添加备用 URL
+          // Keep playback on the same-origin proxy so browsers can use the
+          // streamed response and its Range headers consistently.
+          fallbackUrl: undefined,
           lrc: lrcText,
         };
       } catch (error) {

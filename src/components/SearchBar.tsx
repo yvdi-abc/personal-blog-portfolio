@@ -113,8 +113,8 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
           {/* Input 输入框 */}
           <input
             type="text"
-            className="relative bg-[#010201] border-none w-full h-[56px] rounded-[10px] text-white px-[59px] text-lg focus:outline-none placeholder-[#c0b9c0]"
-            placeholder="搜寻标题、描述或标签..."
+            className="relative bg-[#010201] border-none w-full h-[56px] rounded-[10px] text-white px-[59px] text-base sm:text-lg focus:outline-none placeholder-[#c0b9c0]"
+            placeholder="搜索文章或标签"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);

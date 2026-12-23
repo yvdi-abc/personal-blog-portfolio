@@ -28,7 +28,7 @@ export default function GlobalToolbox() {
   const activeTool = TOOL_REGISTRY.find(t => t.id === activeToolId);
 
   return (
-    <div className="fixed bottom-2 left-2 md:bottom-6 md:left-6 z-[9999] flex flex-col items-start gap-3" style={{ cursor: 'auto' }}>
+    <div className="site-tools fixed bottom-2 left-2 md:bottom-6 md:left-6 z-[9999] flex flex-col items-start gap-3" style={{ cursor: 'auto' }}>
 
       {/* 工具面板 */}
       <AnimatePresence>

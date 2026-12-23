@@ -132,6 +132,8 @@ export default function AIAssistant() {
     ];
     const randomTalkInterval = setInterval(() => {
       if (!speech && !showInput && !isThinking && Math.random() > 0.85) {
+        const player = document.getElementById("home-player")?.getBoundingClientRect();
+        if (player && player.top < window.innerHeight && player.bottom > 0) return;
         const randomMsg = randomMessages[Math.floor(Math.random() * randomMessages.length)];
         speak(randomMsg, 4000);
       }
@@ -146,7 +148,7 @@ export default function AIAssistant() {
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
       dragElastic={0.1}
       whileDrag={{ scale: 1.1, cursor: "grabbing" }}
-      className="fixed bottom-20 right-20 z-[9998] flex flex-col items-center group cursor-grab active:cursor-grabbing"
+      className="hidden md:flex fixed bottom-28 right-3 z-[9998] flex-col items-center group cursor-grab active:cursor-grabbing"
       style={{
         opacity: (isHidden || isSmallScreen) ? 0 : 1,
         pointerEvents: (isHidden || isSmallScreen) ? 'none' : 'auto',
@@ -154,18 +156,18 @@ export default function AIAssistant() {
       }}
     >
       {/* 聊天气泡 */}
-      <div className="relative w-full flex justify-center mb-6">
+      <div className="relative w-full flex justify-end mb-3">
         <AnimatePresence>
           {speech && (
             <motion.div
               initial={{ opacity: 0, y: 10, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              className="absolute bottom-0 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md text-slate-700 dark:text-gray-200 px-4 py-3 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-700 text-sm max-w-[240px] break-words text-center leading-relaxed"
+              className="absolute bottom-0 right-0 w-60 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md text-slate-700 dark:text-gray-200 px-4 py-3 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-700 text-sm max-w-[240px] break-words text-center leading-relaxed"
               style={{ pointerEvents: 'none', transformOrigin: 'bottom center' }}
             >
               {speech}
-              <div className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-3 h-3 bg-white/90 dark:bg-slate-800/90 border-b border-r border-gray-200 dark:border-slate-700 transform rotate-45"></div>
+              <div className="absolute -bottom-[6px] right-5 w-3 h-3 bg-white/90 dark:bg-slate-800/90 border-b border-r border-gray-200 dark:border-slate-700 transform rotate-45"></div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -174,7 +176,7 @@ export default function AIAssistant() {
       {/* 助手本体 & 交互按钮区 */}
       <div className="relative">
         {/* 交互按钮 */}
-        <div className="absolute -left-14 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-20">
+        <div className="flex flex-col items-center gap-2 mb-3 relative z-20">
           {/* 聊天按钮 */}
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -208,14 +210,14 @@ export default function AIAssistant() {
         <motion.div
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="w-[120px] h-[120px] relative cursor-pointer"
+          className="w-12 h-12 relative cursor-pointer"
           onClick={handlePet}
         >
           {/* 背景光晕 */}
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-pink-300 via-purple-300 to-blue-300 blur-xl opacity-50 animate-pulse"></div>
 
           {/* 头像容器 */}
-          <div className={`relative w-full h-full rounded-full bg-white shadow-2xl overflow-hidden transition-transform border-4 border-white/50 ${isPetted ? 'animate-bounce' : ''} ${isThinking ? 'animate-pulse' : ''}`}>
+          <div className={`relative w-full h-full rounded-full bg-white shadow-2xl overflow-hidden transition-transform border-2 border-white/50 ${isPetted ? 'animate-bounce' : ''} ${isThinking ? 'animate-pulse' : ''}`}>
             {/* 二次元少女头像 */}
             <img
               src="/images/ai-assistant.png"
@@ -279,7 +281,7 @@ export default function AIAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.9 }}
             onSubmit={handleChatSubmit}
-            className="absolute -bottom-16 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md p-1.5 rounded-full shadow-xl flex items-center border border-gray-200 dark:border-slate-700 w-64 z-20"
+            className="absolute right-0 -bottom-16 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md p-1.5 rounded-full shadow-xl flex items-center border border-gray-200 dark:border-slate-700 w-64 z-20"
           >
             <input
               type="text"

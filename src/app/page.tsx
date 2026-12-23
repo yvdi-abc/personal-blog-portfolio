@@ -32,7 +32,7 @@ export default async function Home() {
 
   return (
     <div className="home-shell min-h-screen relative pb-32">
-      <div className="w-full max-w-6xl mx-auto mt-4 md:mt-24 px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="w-full max-w-6xl mx-auto mt-4 md:mt-24 px-4 sm:px-6 md:px-20 min-[1240px]:px-10 relative z-10">
         <section className="panorama mb-6">
           <div className="relative z-10">
             <div className="home-kicker">YVDI / PERSONAL SPACE</div>
@@ -54,7 +54,7 @@ export default async function Home() {
               <div className="col-span-1 lg:col-span-7">
                 <ProfileCard postCount={allPosts.length} chatterCount={chatterCount} photoCount={realPhotoCount} />
               </div>
-              <div className="col-span-1 lg:col-span-5">
+              <div className="col-span-1 lg:col-span-5" id="home-player">
                 <CloudPlayer />
               </div>
             </div>

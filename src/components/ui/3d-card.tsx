@@ -20,7 +20,7 @@ export const CardContainer = ({
   const [isMouseEntered, setIsMouseEntered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     const { left, top, width, height } =
       containerRef.current.getBoundingClientRect();
     const x = (e.clientX - left - width / 2) / 25;
@@ -29,7 +29,7 @@ export const CardContainer = ({
   };
 
   const handleMouseEnter = () => {
-    setIsMouseEntered(true);
+    if (window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) setIsMouseEntered(true);
     if (!containerRef.current) return;
   };
 

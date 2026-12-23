@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { useMusic } from './MusicProvider';
 import { useRouter } from 'next/navigation';
 import { CardContainer, CardBody, CardItem } from '@/components/ui/3d-card';
@@ -12,7 +13,7 @@ const formatTime = (time: number) => {
 };
 
 export default function CloudPlayer() {
-  const { playlist, currentSong, isPlaying, progress, currentTime, duration, currentLyric, isLoading, togglePlay, nextSong, prevSong, handleSeek, playMode, togglePlayMode } = useMusic();
+  const { playlist, currentSong, isPlaying, progress, currentTime, duration, currentLyric, isLoading, togglePlay, nextSong, prevSong, handleSeek, playMode, togglePlayMode, isMuted, toggleMute } = useMusic();
   const [displayedLyric, setDisplayedLyric] = useState("");
   const router = useRouter();
 
@@ -133,7 +134,7 @@ export default function CloudPlayer() {
         .safe-wave { animation: safeWave 1s ease-in-out infinite; transform-origin: bottom; will-change: height; }
       `}</style>
 
-      <CardContainer className="w-full h-full">
+      <CardContainer containerClassName="h-full" className="w-full h-full">
         <CardBody className="w-full h-full">
           <CardItem
             translateZ="50"
@@ -169,20 +170,20 @@ export default function CloudPlayer() {
                 </div>
               </div>
 
-              <CardItem translateZ="60" className="relative z-10 mb-2 h-6 overflow-hidden">
+              <CardItem translateZ="60" className="w-full relative z-10 mb-2 h-6 overflow-hidden">
                  <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 truncate text-center">{displayedLyric}</p>
               </CardItem>
 
               <div className="relative z-10 mt-auto">
                 <CardItem
                    translateZ="50"
-                   className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 font-bold mb-3 transition-colors duration-700"
+                   className="w-full flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 font-bold mb-3 transition-colors duration-700"
                    onClick={(e: React.MouseEvent) => { e.preventDefault(); e.stopPropagation(); }}
                    onPointerDown={(e: React.PointerEvent) => { e.stopPropagation(); }}
                 >
                   <span className="w-11 text-center">{formatTime(currentTime)}</span>
                   <input
-                    type="range" min="0" max="100"
+                    aria-label="播放进度" type="range" min="0" max="100"
                     value={progress}
                     onChange={safeHandleSeek}
                     className="flex-1 min-w-0 h-1.5 bg-white/40 dark:bg-slate-700/50 rounded-full appearance-none outline-none cursor-pointer shadow-inner"
@@ -191,7 +192,7 @@ export default function CloudPlayer() {
                   <span className="w-11 text-center">{formatTime(duration)}</span>
                 </CardItem>
 
-                <CardItem translateZ="80" className="flex items-center justify-center gap-6">
+                <CardItem translateZ="80" className="w-full flex items-center justify-between sm:justify-center gap-1 sm:gap-2 [&>button]:min-w-10 [&>button]:min-h-11 [&>button]:grid [&>button]:place-items-center">
                   <button
                     onClick={safeTogglePlayMode}
                     className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm relative z-20"
@@ -212,8 +213,12 @@ export default function CloudPlayer() {
                      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                   </button>
 
-                  <button className="text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm relative z-20 opacity-50 cursor-default">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                  <button
+                    aria-label={isMuted ? "取消静音" : "静音"}
+                    onClick={(event) => { event.stopPropagation(); toggleMute(); }}
+                    className="relative z-20 text-slate-700 dark:text-slate-300 hover:text-indigo-500"
+                  >
+                    {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
                   </button>
                 </CardItem>
               </div>

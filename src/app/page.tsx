@@ -1,3 +1,4 @@
+import Wander from "@/components/Wander";
 import SearchBar from "@/components/SearchBar";
 import ProfileCard from "@/components/ProfileCard";
 import CloudPlayer from "@/components/CloudPlayer";
@@ -31,17 +32,19 @@ export default async function Home() {
 
   return (
     <div className="home-shell min-h-screen relative pb-32">
-      <div className="w-full max-w-6xl mx-auto mt-20 sm:mt-24 px-4 sm:px-6 lg:px-10 relative z-10">
-        <div className="home-intro mb-7 sm:mb-9">
-          <div className="home-kicker"><span className="home-kicker-dot" /> PERSONAL SPACE / 2026</div>
-          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="home-title">把日常整理成<br className="sm:hidden" /> 可以漫游的地方。</h1>
-              <p className="home-subtitle">文章、照片、音乐和正在发生的想法，都从这里出发。</p>
-            </div>
-            <div className="home-status" aria-label="站点状态"><span className="home-status-dot" /> OPEN FOR EXPLORATION</div>
+      <div className="w-full max-w-6xl mx-auto mt-4 md:mt-24 px-4 sm:px-6 lg:px-10 relative z-10">
+        <section className="panorama mb-6">
+          <div className="relative z-10">
+            <div className="home-kicker">YVDI / PERSONAL SPACE</div>
+            <h1 className="home-title">把日常整理成<br />可以漫游的地方。</h1>
+            <p className="home-subtitle">文章、照片、音乐和正在发生的想法，都从这里出发。</p>
+            <Wander routes={[
+              ...allPosts.map(post => `/blog/${post.slug}`),
+              ...chatters.map(item => `/chatter/${item.slug}`),
+              "/photowall", "/projects", "/music",
+            ]} />
           </div>
-        </div>
+        </section>
         <SearchBar posts={allPosts} />
 
         <HomeAnimationWrapper>

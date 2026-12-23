@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface HomeAnimationWrapperProps {
@@ -32,10 +32,11 @@ const itemVariants = {
 };
 
 export function HomeAnimationWrapper({ children }: HomeAnimationWrapperProps) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
       variants={containerVariants}
-      initial="hidden"
+      initial={reduce ? false : "hidden"}
       animate="visible"
       className="flex flex-col gap-5 w-full mt-7"
     >

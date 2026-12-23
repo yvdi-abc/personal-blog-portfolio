@@ -28,7 +28,7 @@ export default function GlobalToolbox() {
   const activeTool = TOOL_REGISTRY.find(t => t.id === activeToolId);
 
   return (
-    <div className="fixed bottom-6 left-6 z-[9999] flex flex-col items-start gap-3" style={{ cursor: 'auto' }}>
+    <div className="fixed bottom-2 left-2 md:bottom-6 md:left-6 z-[9999] flex flex-col items-start gap-3" style={{ cursor: 'auto' }}>
 
       {/* 工具面板 */}
       <AnimatePresence>
@@ -87,7 +87,7 @@ export default function GlobalToolbox() {
       {/* 特效开关按钮 */}
       <button
         onClick={toggleHeavyEffects}
-        className={`w-12 h-12 rounded-full flex items-center justify-center shadow-xl backdrop-blur-xl border border-white/40 dark:border-white/10 transition-all duration-500 hover:scale-110 active:scale-95
+        className={`w-12 h-12 rounded-full ${isOpen ? "flex" : "hidden md:flex"} items-center justify-center shadow-xl backdrop-blur-xl border border-white/40 dark:border-white/10 transition-all duration-500 hover:scale-110 active:scale-95
           ${heavyEffectsEnabled ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'bg-white/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-400'}
         `}
         style={{ cursor: 'pointer' }}
@@ -110,6 +110,7 @@ export default function GlobalToolbox() {
           setIsOpen(!isOpen);
           if (!isOpen && !activeToolId) setActiveToolId(TOOL_REGISTRY[0].id);
         }}
+        aria-label="工具箱" aria-expanded={isOpen}
         className={`w-12 h-12 rounded-full flex items-center justify-center shadow-xl backdrop-blur-xl border border-white/40 dark:border-white/10 transition-all duration-500 hover:scale-110 active:scale-95 z-50
           ${isOpen ? 'bg-indigo-500 text-white rotate-45' : 'bg-white/70 dark:bg-slate-800/80 text-slate-700 dark:text-white'}
         `}

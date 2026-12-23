@@ -31,7 +31,7 @@ export interface BgSettingsData {
 }
 
 const DEFAULTS: BgSettingsData = {
-  mode: "webcam", enabled: true, opacity: 80, interval: 6, blur: 0,
+  mode: "gradient", enabled: true, opacity: 12, interval: 6, blur: 0,
   customImages: [], activeDefaults: [true, true, true, true, true], activeCustom: [],
   effects: {
     firefly: true,

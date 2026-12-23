@@ -27,7 +27,7 @@ export default function WeatherWidget() {
                   temp: parseInt(data.now.temp),
                   text: data.now.text,
                   icon: data.now.icon,
-                  isMock: false
+                  isMock: data.isMock === true
                 });
               } else {
                 throw new Error(data.message || "Data Error");
@@ -69,7 +69,7 @@ export default function WeatherWidget() {
             temp: parseInt(data.now.temp),
             text: data.now.text,
             icon: data.now.icon,
-            isMock: false
+            isMock: data.isMock === true
           });
         } else {
           throw new Error(data.message || "Data Error");

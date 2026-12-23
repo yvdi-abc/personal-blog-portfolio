@@ -2,7 +2,7 @@
 title: "欢迎来到我的博客"
 date: "2026-07-30"
 description: "这是第一篇博客文章，介绍博客的功能和特色"
-cover: "/personal-blog-portfolio/bg/bg1.jpg"
+cover: "/bg/bg1.jpg"
 tags: ["博客", "介绍", "欢迎"]
 ---
 

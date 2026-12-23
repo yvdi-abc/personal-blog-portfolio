@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
 import { siteConfig } from "@/siteConfig";
 import { useTheme } from './ThemeProvider';
 import { Sun, Moon } from 'lucide-react';
@@ -13,6 +13,7 @@ export default function Navbar() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
 
   // 物理引擎：菜单转动逻辑
@@ -46,8 +47,8 @@ export default function Navbar() {
     if (typeof window !== 'undefined') {
       const vh = window.innerHeight;
       setConstraints({
-        top: -(vh / 2) + 80,
-        bottom: (vh / 2) - 80
+        top: 0,
+        bottom: Math.max(0, vh - 80)
       });
     }
   }, []);
@@ -103,14 +104,14 @@ export default function Navbar() {
             <span className="text-indigo-500 mx-1">の</span>
             博客
           </Link>
-          <div className="flex items-center gap-8">
-            <nav className="flex gap-8 text-sm font-bold">
+          <div className="flex items-center gap-4 lg:gap-8">
+            <nav className="flex gap-3 lg:gap-8 whitespace-nowrap text-sm font-bold">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href || pathname === `${link.href}/`;
                 return (
-                  <Link key={link.href} href={link.href} className={`relative py-1 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}>
+                  <Link key={link.href} href={link.href} aria-current={isActive ? "page" : undefined} className={`relative py-1 transition-colors ${isActive ? 'text-teal-800 dark:text-teal-200' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}>
                     {link.name}
-                    {isActive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full animate-pulse"></span>}
+                    {isActive && <motion.span layoutId="nav-underline" transition={{ duration: reduceMotion ? 0 : 0.24, ease: "easeOut" }} className="absolute -bottom-1 inset-x-0 h-0.5 bg-teal-600 dark:bg-teal-300 rounded-full" />}
                   </Link>
                 );
               })}
@@ -120,7 +121,7 @@ export default function Navbar() {
               <label className="switch-label">
                 <input
                   type="checkbox"
-                  className="checkbox"
+                  aria-label="浅色主题" className="checkbox"
                   checked={theme === 'light'}
                   onChange={toggleTheme}
                 />
@@ -134,6 +135,8 @@ export default function Navbar() {
       {/* 📱 手机端：可拖拽吸附的触发球 */}
       <div className="md:hidden">
         <motion.button
+          aria-label="打开导航"
+          aria-expanded={isMobileMenuOpen}
           drag="y"
           dragConstraints={constraints}
           dragElastic={0.1}
@@ -144,12 +147,12 @@ export default function Navbar() {
               setIsMobileMenuOpen(true);
             }
           }}
-          className={`fixed top-1/2 right-0 -translate-y-1/2 w-12 h-28 bg-indigo-500/80 backdrop-blur-xl rounded-l-full shadow-[-5px_0_20px_rgba(99,102,241,0.4)] z-[60] flex items-center justify-center transition-all duration-500 border-y border-l border-white/30 touch-none ${isMobileMenuOpen ? 'translate-x-full opacity-0 pointer-events-none' : 'translate-x-0 opacity-100'}`}
+          className={`fixed top-4 right-4 w-11 h-11 bg-teal-900/95 backdrop-blur-xl rounded-full shadow-lg z-[60] flex items-center justify-center transition-all duration-500 border-y border-l border-white/30 touch-none ${isMobileMenuOpen ? 'translate-x-full opacity-0 pointer-events-none' : 'translate-x-0 opacity-100'}`}
         >
-          <div className="flex flex-col gap-1.5 items-center justify-center mr-2">
-            <div className="w-1.5 h-1.5 bg-white/90 rounded-full"></div>
-            <div className="w-1.5 h-1.5 bg-white/90 rounded-full"></div>
-            <div className="w-1.5 h-1.5 bg-white/90 rounded-full"></div>
+          <div className="flex flex-col gap-1 items-center justify-center">
+            <div className="w-4 h-0.5 bg-white/90 rounded-full"></div>
+            <div className="w-4 h-0.5 bg-white/90 rounded-full"></div>
+            <div className="w-4 h-0.5 bg-white/90 rounded-full"></div>
           </div>
         </motion.button>
 

@@ -5,9 +5,9 @@ import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
 import { readBg, type BgSettingsData, DEFAULT_IMAGES } from "@/lib/bgSettings";
 
 const DEFAULT_SETTINGS: BgSettingsData = {
-  mode: "webcam",
+  mode: "gradient",
   enabled: true,
-  opacity: 80,
+  opacity: 12,
   interval: 6,
   blur: 0,
   customImages: [],

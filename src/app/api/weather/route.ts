@@ -53,6 +53,7 @@ export async function GET(request: Request) {
     // 返回模拟数据
     return NextResponse.json({
       code: "200",
+      isMock: true,
       now: {
         temp: "22",
         text: "晴",

@@ -111,7 +111,7 @@ export default function SplashScreen() {
             <motion.p initial={{ opacity: 0, scale: 0.3 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.8, type: "spring", damping: 10, stiffness: 80 }}
-              className="text-lg md:text-xl text-teal-400/80 font-light tracking-wider mb-12"
+              className="text-lg md:text-xl text-teal-200 font-light tracking-wider mb-12"
             >{siteConfig.bio}</motion.p>
 
             <motion.button onClick={(e) => { e.stopPropagation(); handleEnter(); }}
@@ -135,7 +135,7 @@ export default function SplashScreen() {
           </div>
 
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}
-            className="absolute bottom-8 text-xs text-white/20 tracking-widest pointer-events-none"
+            className="absolute bottom-8 text-xs text-white/60 tracking-widest pointer-events-none"
           >click anywhere to explore</motion.p>
         </motion.div>
       )}

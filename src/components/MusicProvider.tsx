@@ -1,6 +1,10 @@
 "use client";
 import { createContext, useContext, useState, useRef, useEffect, ReactNode } from 'react';
+import { useToast } from "./ToastProvider";
 import { siteConfig } from "@/siteConfig";
+
+// Public streams verified at release. Only use IDs still in the configured playlist.
+const preferredMusicIds = new Set(["1809646618", "2738459901"]);
 
 // LRC 歌词解析
 function parseLrc(lrcText: string) {
@@ -78,6 +82,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [isClient, setIsClient] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
+  const { showToast } = useToast();
+  const lastPlayed = useRef<string | null>(null);
+  const attempted = useRef(new Set<string>());
   const pending = useRef<AbortController | null>(null);
   const objectUrlRef = useRef<string | null>(null);
 
@@ -139,7 +146,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   // 客户端挂载后随机选择第一首歌
   useEffect(() => {
     if (isClient && playlist.length > 0) {
-      const randomIndex = Math.floor(Math.random() * playlist.length);
+      const preferred = playlist.filter(song => preferredMusicIds.has(song.id));
+      const pool = preferred.length ? preferred : playlist;
+      const randomIndex = playlist.indexOf(pool[Math.floor(Math.random() * pool.length)]);
       setCurrentIndex(randomIndex);
     }
   }, [isClient, playlist.length]);
@@ -183,7 +192,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       // Reuse the decoded track on resume, including the current seek position.
       if (!objectUrlRef.current || audio.error) {
         const response = await fetch(currentSong.src, { signal: request.signal });
-        if (!response.ok) throw new Error(String(response.status));
+        if (!response.ok || response.status === 204) throw new Error(String(response.status));
         const blob = new Blob([await response.arrayBuffer()], { type: 'audio/mpeg' });
         if (request.signal.aborted) return;
         if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
@@ -192,11 +201,26 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         audio.load();
       }
       await audio.play();
-      if (!request.signal.aborted) setIsPlaying(true);
-    } catch {
       if (!request.signal.aborted) {
+        lastPlayed.current = currentSong.id;
+        attempted.current.clear();
+        setIsPlaying(true);
+      }
+    } catch (error) {
+      if (request.signal.aborted) return;
+      attempted.current.add(currentSong.id);
+      const choices = playlist.filter(song =>
+        preferredMusicIds.has(song.id) && !attempted.current.has(song.id)
+      );
+      const fallback = playlist.indexOf(choices.find(song => song.id !== lastPlayed.current) ?? choices[0]);
+      if (fallback >= 0 && !(error instanceof DOMException && error.name === "NotAllowedError")) {
+        if (attempted.current.size === 1) showToast("当前音源不可用，正在切换曲目", "info");
+        setIsPlaying(true);
+        setCurrentIndex(fallback);
+      } else {
+        attempted.current.clear();
         setIsPlaying(false);
-        setCurrentLyric('播放失败，请重试');
+        setCurrentLyric("暂时无法播放，请稍后重试");
       }
     } finally {
       if (pending.current === request) pending.current = null;

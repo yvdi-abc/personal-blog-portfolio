@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { getAlbums } from "@/lib/content-repository";
+import { getAlbums, getChatters } from "@/lib/content-repository";
 import s from "../photowall/gallery.module.css";
 import TimelineClient from '@/components/TimelineClient';
 import { getAllPosts } from '@/lib/posts';
@@ -12,8 +12,9 @@ export const metadata = {
 
 export default async function TimelinePage() {
   const posts = getAllPosts();
-  const albums = await getAlbums();
-  const years = [...new Set(albums.map(a => a.date.slice(0,4)))].sort().reverse();
+  const [albums, notes] = await Promise.all([getAlbums(), getChatters()]);
+  const months = [...new Set(notes.map(n => n.date.slice(0,7)))].sort().reverse();
+  const years = [...new Set([...albums, ...notes, ...posts].map(a => a.date.slice(0,4)))].sort().reverse();
 
   // 计算标签统计
   const tagCounts: Record<string, number> = {};
@@ -38,6 +39,13 @@ export default async function TimelinePage() {
                 {albums.filter(a => a.date.startsWith(year)).map(a =>
                   <Link href={`/photowall?album=${encodeURIComponent(a.id)}`} key={a.id}>
                     <Image fill sizes="160px" src={a.cover} alt="" />{a.title}
+                  </Link>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-4 my-4 text-sm">
+                {months.filter(m => m.startsWith(year)).map(m =>
+                  <Link key={m} href={`/chatter#month-${m}`}>
+                    {Number(m.slice(5))} 月碎语 · {notes.filter(n => n.date.startsWith(m)).length} 条 ↗
                   </Link>
                 )}
               </div>

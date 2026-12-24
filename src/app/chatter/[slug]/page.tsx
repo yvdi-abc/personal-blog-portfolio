@@ -1,3 +1,4 @@
+import ChatterImage from "../ChatterImage";
 import { getChatters } from '@/lib/content-repository';
 import { siteConfig } from "@/siteConfig";
 import Link from 'next/link';
@@ -53,8 +54,8 @@ export default async function ChatterDetailPage({ params }: { params: Promise<{ 
 
         {/* 封面图 */}
         {chatter.cover && (
-          <div className="w-full h-64 md:h-96 rounded-3xl overflow-hidden mb-8 shadow-2xl">
-            <img src={chatter.cover} alt={chatter.title} className="w-full h-full object-cover" />
+          <div className="rounded-3xl overflow-hidden mb-8">
+            <ChatterImage src={chatter.cover} title={chatter.title} />
           </div>
         )}
 

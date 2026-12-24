@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 
 export default function FloatingPlayer() {
   const pathname = usePathname();
-  const compact = pathname === '/photowall' || pathname === '/timeline' || pathname.startsWith('/blog/') || pathname.startsWith('/posts/');
+  const compact = pathname === '/photowall' || pathname === '/chatter' || pathname.startsWith('/chatter/') || pathname === '/timeline' || pathname.startsWith('/blog/') || pathname.startsWith('/posts/');
   const [expanded, setExpanded] = useState(false);
   useEffect(() => setExpanded(false), [pathname]);
   const { currentSong, isPlaying, togglePlay, nextSong, isLoading } = useMusic();

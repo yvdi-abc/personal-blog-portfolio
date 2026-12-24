@@ -1,3 +1,4 @@
+import Landscape from "@/components/Landscape";
 import Wander from "@/components/Wander";
 import SearchBar from "@/components/SearchBar";
 import ProfileCard from "@/components/ProfileCard";
@@ -34,6 +35,7 @@ export default async function Home() {
     <div className="home-shell min-h-screen relative pb-32">
       <div className="w-full max-w-6xl mx-auto mt-4 md:mt-24 px-4 sm:px-6 md:px-20 min-[1240px]:px-10 relative z-10">
         <section className="panorama mb-6">
+          <Landscape />
           <div className="relative z-10">
             <div className="home-kicker">YVDI / PERSONAL SPACE</div>
             <h1 className="home-title">把日常整理成<br />可以漫游的地方。</h1>
@@ -45,7 +47,7 @@ export default async function Home() {
             ]} />
           </div>
         </section>
-        <SearchBar posts={allPosts} />
+        <SearchBar posts={allPosts} chatters={chatters} />
 
         <HomeAnimationWrapper>
           {/* 第一行：个人信息 + 播放器 */}

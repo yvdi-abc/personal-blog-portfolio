@@ -5,7 +5,7 @@ import { Cloud, Sun, CloudRain, Snowflake, Loader2, MapPin } from 'lucide-react'
 import { CardContainer, CardBody, CardItem } from '@/components/ui/3d-card';
 
 export default function WeatherWidget() {
-  const [weather, setWeather] = useState<{ city: string; temp: number; text: string; icon: string; isMock: boolean } | null>(null);
+  const [weather, setWeather] = useState<{ city: string; temp: number; text: string; icon: string; isMock: boolean; source?: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [locationError, setLocationError] = useState(false);
 
@@ -16,23 +16,28 @@ export default function WeatherWidget() {
         if (navigator.geolocation) {
           navigator.geolocation.getCurrentPosition(
             async (position) => {
-              const { latitude, longitude } = position.coords;
-              // 使用用户位置获取天气
-              const res = await fetch(`/api/weather?lat=${latitude}&lon=${longitude}`);
-              const data = await res.json();
+              try {
+                const { latitude, longitude } = position.coords;
+                // 使用用户位置获取天气
+                const res = await fetch(`/api/weather?lat=${latitude}&lon=${longitude}`);
+                const data = await res.json();
 
-              if (data.code === "200" && data.now) {
-                setWeather({
-                  city: data.location?.name || "当前位置",
-                  temp: parseInt(data.now.temp),
-                  text: data.now.text,
-                  icon: data.now.icon,
-                  isMock: data.isMock === true
-                });
-              } else {
-                throw new Error(data.message || "Data Error");
+                if (data.code === "200" && data.now) {
+                  setWeather({
+                    city: data.location?.name || "当前位置",
+                    temp: parseInt(data.now.temp),
+                    text: data.now.text,
+                    icon: data.now.icon,
+                    source: data.source, isMock: data.isMock === true
+                  });
+                } else {
+                  throw new Error(data.message || "Data Error");
+                }
+                setLoading(false);
+              } catch {
+                setLocationError(true);
+                await fetchDefaultWeather();
               }
-              setLoading(false);
             },
             async (error) => {
               // 定位失败，使用默认位置
@@ -69,7 +74,7 @@ export default function WeatherWidget() {
             temp: parseInt(data.now.temp),
             text: data.now.text,
             icon: data.now.icon,
-            isMock: data.isMock === true
+            source: data.source, isMock: data.isMock === true
           });
         } else {
           throw new Error(data.message || "Data Error");
@@ -114,9 +119,11 @@ export default function WeatherWidget() {
                 <div className="flex flex-col flex-1 pr-2">
                   <CardItem translateZ="60" className="flex items-center gap-1 mb-1">
                     <span className={`text-[10px] font-black uppercase tracking-widest ${weather.isMock ? 'text-amber-500' : 'text-indigo-500 dark:text-indigo-400'}`}>
-                      {weather.isMock ? 'SIMULATED' : 'LIVE'}
+                      {weather.source === "Open-Meteo"
+                        ? <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="underline normal-case tracking-normal">Open-Meteo</a>
+                        : weather.isMock ? 'SIMULATED' : 'LIVE'}
                     </span>
-                    {!weather.isMock && !locationError && (
+                    {!weather.source && !weather.isMock && !locationError && (
                       <MapPin size={10} className="text-indigo-500 dark:text-indigo-400" />
                     )}
                   </CardItem>

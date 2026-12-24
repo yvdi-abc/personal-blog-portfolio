@@ -1,5 +1,27 @@
 import { NextResponse } from 'next/server';
 
+// Only a fixed city is sent to the fallback provider.
+async function beijingForecast() {
+  const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.41&current=temperature_2m,weather_code&timezone=Asia%2FShanghai", {
+    next: { revalidate: 1800 }, signal: AbortSignal.timeout(5000)
+  });
+  if (!response.ok) return null;
+  const { current } = await response.json();
+  if (!Number.isFinite(current?.temperature_2m) || !Number.isInteger(current?.weather_code)) return null;
+  const code = current.weather_code;
+  const [text, icon] = code === 0 ? ["晴", "100"]
+    : code <= 2 ? ["多云", "101"]
+    : code === 3 ? ["阴", "104"]
+    : code <= 48 ? ["雾", "501"]
+    : code >= 95 ? ["雷雨", "302"]
+    : (code >= 71 && code <= 77) || code === 85 || code === 86 ? ["雪", "400"]
+    : ["雨", "300"];
+  return NextResponse.json({
+    code: "200", source: "Open-Meteo", location: { name: "北京" },
+    now: { temp: String(Math.round(current.temperature_2m)), text, icon }
+  });
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -24,6 +46,7 @@ export async function GET(request: Request) {
     const url = `https://devapi.qweather.com/v7/weather/now?location=${location}&key=${QWEATHER_KEY}`;
 
     const response = await fetch(url, {
+      signal: AbortSignal.timeout(4000),
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
       },
@@ -48,8 +71,9 @@ export async function GET(request: Request) {
     } else {
       throw new Error('Weather API Error');
     }
-  } catch (error) {
-    console.error('Weather API error:', error);
+  } catch {
+    const forecast = await beijingForecast().catch(() => null);
+    if (forecast) return forecast;
     // 返回模拟数据
     return NextResponse.json({
       code: "200",

@@ -58,10 +58,6 @@ body {
 .dark .glass { background: rgba(13, 35, 33, .62); border-color: rgba(155, 232, 220, .12); box-shadow: 0 18px 50px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06); }
 .glass-hover:hover { transform: translateY(-3px) scale(1.005); }
 
-/* Keep the search accent inside the homepage palette. */
-.search-glow-before, .search-dark-border-before, .search-white-before, .search-border-before { background-image: conic-gradient(from 90deg, transparent, #14b8a6, transparent 24%, transparent 50%, #67e8d5, transparent 74%) !important; }
-.search-pink-mask { background: #14b8a6 !important; }
-#search-container input { background: rgba(7, 24, 25, .82) !important; border: 1px solid rgba(118, 225, 211, .16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
 .zi-fx > div:first-child { opacity: .14 !important; }
 
 /* Glassmorphism */
@@ -246,15 +242,13 @@ body {
   color: #103b39;
   font-family: var(--font-sans);
 }
-.panorama::before, .panorama::after {
+.panorama::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.panorama::before { background: url(/dawn.svg) right bottom / auto 100% no-repeat; transform-origin: right bottom; }
 .panorama::after { background: linear-gradient(90deg,var(--sky) 40%, transparent 71%); }
 .dark .panorama { --sky: #102f34; color: #effffc; }
-.dark .panorama::before { filter: brightness(.68) saturate(.7); }
 .home-kicker { font: 600 11px monospace; letter-spacing: .18em; color: #136760; }
 .dark .home-kicker { color: #93dbca; }
 .home-title { font: 600 clamp(34px,4vw,52px)/1.18 var(--font-serif); margin: 14px 0; letter-spacing: -.035em; }
@@ -267,15 +261,12 @@ body {
 .dark .wander { background: #a7ead8; color: #103b39; }
 @media (max-width: 767px) {
   .panorama { padding: 24px 18px clamp(118px, 26vw, 200px); border-radius: 22px; }
-  .panorama::before { background-size: max(100%, 440px) auto; }
   .panorama::after { background: linear-gradient(var(--sky) 48%, transparent 73%); }
   .home-title { font-size: min(9vw,40px); }
   .home-subtitle { max-width: 24em; text-wrap: pretty; }
   .home-kicker { font-size: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .panorama::before { animation: dawn-arrive 4s ease-out; }
-  @keyframes dawn-arrive { from { transform: scale(1.045); } }
   .wander svg { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .wander:is(:hover,:focus-visible) svg { transform: rotate(90deg); }
 }

@@ -1,0 +1,21 @@
+.scene { position:absolute; right:0; bottom:0; height:100%; width:auto; max-width:none; }
+.stars { opacity:0; }
+:global(.dark) .scene {
+  --tone0:#122741; --tone1:#558393; --tone2:#164657; --tone3:#2c5169; --tone4:#769ba0;
+  --tone5:#c2faff88; --tone6:#94d5ff; --tone7:#ecfffe; --tone8:#c6ebf555;
+  --tone9:#334c66; --tone10:#193e51; --tone11:#bce7ef; --tone12:#102f40;
+  --tone13:#091f32; --tone14:#aecbd6;
+}
+:global(.dark) .stars { opacity:.8; }
+@media(max-width:767px){ .scene { width:max(100%,440px); height:auto; } }
+@media(prefers-reduced-motion:no-preference){
+  .scene { transform-origin:right bottom; animation:arrive 3s ease-out; }
+  .boat { animation:sail 18s ease-in-out infinite alternate; }
+  .birds { animation:glide 12s ease-in-out infinite alternate; }
+  .ripples { animation:shine 3s ease-in-out infinite alternate; }
+  :global(.dark) .stars { animation:shine 5s ease-in-out infinite alternate; }
+}
+@keyframes arrive { from { transform:scale(1.05); } }
+@keyframes sail { from { transform:translate(434px,262px); } to { transform:translate(520px,256px); } }
+@keyframes glide { to { transform:translate(46px,-20px); } }
+@keyframes shine { to { opacity:.4; } }

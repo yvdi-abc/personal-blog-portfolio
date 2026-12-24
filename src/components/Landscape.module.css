@@ -7,7 +7,7 @@
   --tone13:#091f32; --tone14:#aecbd6;
 }
 :global(.dark) .stars { opacity:.8; }
-@media(max-width:767px){ .scene { width:max(100%,440px); height:auto; } }
+@media(max-width:767px){ .scene { width:max(100%,min(110vw,440px)); height:auto; } }
 @media(prefers-reduced-motion:no-preference){
   .scene { transform-origin:right bottom; animation:arrive 3s ease-out; }
   .boat { animation:sail 18s ease-in-out infinite alternate; }

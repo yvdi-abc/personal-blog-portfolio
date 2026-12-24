@@ -2,18 +2,34 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import type { Album } from '@/data/albums';
 import { CardContainer, CardBody, CardItem } from '@/components/ui/3d-card';
 
 export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [displayed, setDisplayed] = useState(0);
+  const reduced = useReducedMotion();
+  const cover = albums[currentIndex]?.cover;
+  useEffect(() => {
+    if (!cover || currentIndex === displayed) return;
+    let cancelled = false;
+    const image = new Image();
+    image.src = cover;
+    image.decode().then(() => {
+      if (!cancelled) setDisplayed(currentIndex);
+    }).catch(() => {
+      // Keep the last working cover if the next image is unavailable.
+    });
+    return () => { cancelled = true; };
+  }, [cover, currentIndex, displayed]);
+
   const [isHovering, setIsHovering] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // 自动轮播
   useEffect(() => {
-    if (albums.length <= 1 || isHovering) return;
+    if (albums.length <= 1 || isHovering || reduced) return;
 
     timerRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % albums.length);
@@ -22,11 +38,11 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isHovering]);
+  }, [isHovering, reduced, albums.length]);
 
   if (!albums || albums.length === 0) return null;
 
-  const currentAlbum = albums[currentIndex];
+  const currentAlbum = albums[displayed] ?? albums[0];
 
   return (
     <CardContainer className="w-full min-h-[200px] sm:min-h-[220px]">
@@ -40,19 +56,19 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
             className="w-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 relative group min-h-[200px] sm:min-h-[220px] flex-shrink-0 block"
           >
             {/* 背景图片轮播 */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.div
                 key={currentAlbum.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.8 }}
+                exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.55, duration: 0 } }}
+                transition={{ duration: reduced ? 0 : 0.55 }}
                 className="absolute inset-0 z-0"
               >
                 <img
                   src={currentAlbum.cover}
                   alt={currentAlbum.title}
-                  className="w-full h-full absolute inset-0 object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"
+                  className="w-full h-full absolute inset-0 object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.div>
             </AnimatePresence>
@@ -67,7 +83,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: reduced ? 0 : 0.22 }}
                 >
                   <CardItem translateZ="60" className="flex items-center gap-2 mb-2">
                     <span className="px-2 py-1 bg-pink-500/80 backdrop-blur-lg rounded-full text-[10px] text-white font-black uppercase tracking-widest shadow-lg">
@@ -106,7 +122,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
                       setIsHovering(false);
                     }}
                     className={`h-1.5 rounded-full transition-all duration-500 ${
-                      i === currentIndex ? 'w-6 bg-pink-400' : 'w-2 bg-white/40 hover:bg-white/80'
+                      i === displayed ? 'w-6 bg-pink-400' : 'w-2 bg-white/40 hover:bg-white/80'
                     }`}
                     aria-label={`切换到相册 ${albums[i].title}`}
                   />

@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 
 export default function FloatingPlayer() {
   const pathname = usePathname();
-  const compact = pathname === '/photowall' || pathname === '/timeline';
+  const compact = pathname === '/photowall' || pathname === '/timeline' || pathname.startsWith('/blog/') || pathname.startsWith('/posts/');
   const [expanded, setExpanded] = useState(false);
   useEffect(() => setExpanded(false), [pathname]);
   const { currentSong, isPlaying, togglePlay, nextSong, isLoading } = useMusic();
@@ -26,7 +26,7 @@ export default function FloatingPlayer() {
     return (
       <button type="button" aria-label="展开音乐播放器" title={currentSong.title}
         onClick={() => setExpanded(true)}
-        className="fixed bottom-3 right-3 md:bottom-6 z-[9999] w-12 h-12 rounded-full shadow-xl border-2 border-white/80 overflow-hidden cursor-pointer">
+        className="mini-record fixed bottom-3 right-3 md:bottom-6 z-[9999] w-12 h-12 rounded-full shadow-xl border-2 border-white/80 overflow-hidden cursor-pointer">
         <img src={currentSong.cover} alt="" className="w-full h-full object-cover motion-safe:animate-[spin_8s_linear_infinite]"
           style={{ animationPlayState: isPlaying ? 'running' : 'paused' }} />
         <span className="absolute inset-0 m-auto w-3 h-3 bg-white rounded-full" />

@@ -33,11 +33,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <EffectsProvider>
               <MusicProvider>
                 <SplashScreen />
-                <ConditionalEffects />
-                <GlobalToolbox />
-                <FloatingPlayer />
-                <AIAssistant />
-                <Navbar />
+                <div className="site-widgets contents">
+                  <ConditionalEffects />
+                  <GlobalToolbox />
+                  <FloatingPlayer />
+                  <AIAssistant />
+                  <Navbar />
+                </div>
                 <PageTransition>
                   {children}
                 </PageTransition>

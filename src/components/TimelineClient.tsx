@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Sparkles, LayoutGrid, ListTree, Calendar, Hash, ArrowUp } from 'lucide-react';
 import Link from 'next/link';
 
-export default function TimelineClient({ posts: initialPosts, tags }: { posts: any[], tags: { name: string, count: number }[] }) {
+export default function TimelineClient({ posts: initialPosts, tags, children }: { children?: React.ReactNode; posts: any[], tags: { name: string, count: number }[] }) {
   const [posts, setPosts] = useState(initialPosts);
   const [selectedTag, setSelectedTag] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState("");
@@ -85,6 +85,7 @@ export default function TimelineClient({ posts: initialPosts, tags }: { posts: a
         </p>
       </div>
 
+      {children}
       <div className="flex flex-col items-center gap-8 mb-16 relative z-[99]">
 
         <div className="relative w-full max-w-lg group" ref={searchContainerRef}>

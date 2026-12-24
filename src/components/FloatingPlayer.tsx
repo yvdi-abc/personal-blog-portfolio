@@ -7,6 +7,9 @@ import { useState, useEffect } from 'react';
 
 export default function FloatingPlayer() {
   const pathname = usePathname();
+  const compact = pathname === '/photowall' || pathname === '/timeline';
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => setExpanded(false), [pathname]);
   const { currentSong, isPlaying, togglePlay, nextSong, isLoading } = useMusic();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -19,8 +22,20 @@ export default function FloatingPlayer() {
   // 在首页和音乐页隐藏
   const isHidden = pathname === '/' || pathname === '/music';
 
+  if (compact && !expanded) {
+    return (
+      <button type="button" aria-label="展开音乐播放器" title={currentSong.title}
+        onClick={() => setExpanded(true)}
+        className="fixed bottom-3 right-3 md:bottom-6 z-[9999] w-12 h-12 rounded-full shadow-xl border-2 border-white/80 overflow-hidden cursor-pointer">
+        <img src={currentSong.cover} alt="" className="w-full h-full object-cover motion-safe:animate-[spin_8s_linear_infinite]"
+          style={{ animationPlayState: isPlaying ? 'running' : 'paused' }} />
+        <span className="absolute inset-0 m-auto w-3 h-3 bg-white rounded-full" />
+      </button>
+    );
+  }
+
   return (
-    <div className="fixed bottom-6 right-6 z-[9999]" style={{ pointerEvents: 'none' }}>
+    <div className="fixed bottom-6 right-3 md:right-6 z-[9999]" style={{ pointerEvents: 'none' }}>
       <motion.div
         drag
         dragMomentum={false}
@@ -35,6 +50,8 @@ export default function FloatingPlayer() {
         className="flex items-center gap-3 bg-white/70 dark:bg-slate-800/80 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-2xl p-2 pr-4 rounded-full transition-colors duration-700 cursor-grab active:cursor-grabbing"
       >
 
+        {compact && <button aria-label="收起音乐播放器" className="absolute -top-9 right-0 w-9 h-9 bg-slate-800 rounded-full text-white"
+          onPointerDown={e => e.stopPropagation()} onClick={() => setExpanded(false)}>×</button>}
         {/* 旋转封面 */}
         <div
           className="w-10 h-10 rounded-full border border-white/50 shadow-sm flex-shrink-0 overflow-hidden relative animate-[spin_6s_linear_infinite] pointer-events-none"
@@ -54,6 +71,7 @@ export default function FloatingPlayer() {
         {/* 控制按钮 */}
         <div className="flex items-center gap-2 ml-1">
           <button
+            aria-label={isPlaying ? "暂停" : "播放"}
             onClick={(e) => { e.stopPropagation(); togglePlay(); }}
             onPointerDown={(e) => e.stopPropagation()}
             className="w-8 h-8 bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform cursor-pointer"
@@ -69,6 +87,7 @@ export default function FloatingPlayer() {
             )}
           </button>
           <button
+            aria-label="下一首"
             onClick={(e) => { e.stopPropagation(); nextSong(); }}
             onPointerDown={(e) => e.stopPropagation()}
             className="text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-pointer"

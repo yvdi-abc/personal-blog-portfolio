@@ -36,7 +36,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
           className="w-full h-full"
         >
           <Link
-            href="/photowall"
+            href={`/photowall?album=${encodeURIComponent(currentAlbum.id)}`}
             className="w-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 relative group min-h-[200px] sm:min-h-[220px] flex-shrink-0 block"
           >
             {/* 背景图片轮播 */}

@@ -6,8 +6,8 @@ import { ArrowUpRight, CalendarDays, Search } from "lucide-react";
 import type { Chatter } from "@/lib/content-repository";
 import ChatterImage from "./ChatterImage";
 import s from "./journal.module.css";
+import { tagsOf } from "./tags";
 
-const tagsOf = (c: Chatter) => [...new Set(c.tags?.flatMap(t => t.split(/[,，]/).map(v => v.trim()).filter(Boolean)))];
 const monthName = (value: string) => value.slice(0, 4) + " 年 " + Number(value.slice(5)) + " 月";
 
 export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {

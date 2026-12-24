@@ -1,3 +1,5 @@
+import s from "../journal.module.css";
+import { tagsOf } from "../tags";
 import ChatterImage from "../ChatterImage";
 import { getChatters } from '@/lib/content-repository';
 import { siteConfig } from "@/siteConfig";
@@ -38,8 +40,8 @@ export default async function ChatterDetailPage({ params }: { params: Promise<{ 
   }
 
   return (
-    <div className="min-h-screen relative pb-32">
-      <div className="w-full max-w-4xl mx-auto px-4 sm:px-10 pt-32 relative z-10">
+    <main className={s.detail}>
+      <div className="w-full max-w-4xl mx-auto px-4 sm:px-10 pt-20 md:pt-28 relative z-10">
 
         {/* 返回按钮 */}
         <Link
@@ -64,7 +66,7 @@ export default async function ChatterDetailPage({ params }: { params: Promise<{ 
 
           {/* 元信息 */}
           <div className="flex flex-wrap items-center gap-3 mb-6 pb-6 border-b border-slate-200/50 dark:border-slate-700/50">
-            <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider bg-indigo-500/10 px-3 py-1 rounded-lg">
+            <span className="text-xs font-black text-teal-800 dark:text-teal-200 uppercase tracking-wider bg-teal-500/10 px-3 py-1 rounded-lg">
               {chatter.date}
             </span>
             {chatter.mood && (
@@ -90,7 +92,7 @@ export default async function ChatterDetailPage({ params }: { params: Promise<{ 
           {chatter.tags && chatter.tags.length > 0 && (
             <div className="mt-8 pt-6 border-t border-slate-200/50 dark:border-slate-700/50">
               <div className="flex flex-wrap gap-2">
-                {chatter.tags.map(tag => (
+                {tagsOf(chatter).map(tag => (
                   <span
                     key={tag}
                     className="text-xs font-bold text-slate-600 dark:text-slate-400 bg-slate-500/10 dark:bg-white/5 px-3 py-1.5 rounded-lg border border-slate-500/10 dark:border-white/5"
@@ -133,6 +135,6 @@ export default async function ChatterDetailPage({ params }: { params: Promise<{ 
         </div>
 
       </div>
-    </div>
+    </main>
   );
 }

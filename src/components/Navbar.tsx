@@ -9,7 +9,8 @@ import { useTheme } from './ThemeProvider';
 import { Sun, Moon, House, BookOpen, Layers, Images, Music, Feather, History, Users, User, Mail, Menu, X, Compass, LayoutGrid } from 'lucide-react';
 
 import s from "./Navbar.module.css";
-import CatJournal, { Kitten } from "./CatJournal";
+import CatJournal from "./CatJournal";
+import { Kitten } from "./Kitten";
 
 const links = [
   { name: "首页", href: "/", icon: House },

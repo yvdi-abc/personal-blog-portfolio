@@ -27,7 +27,7 @@ export const friendsData = [
     "id": 4,
     "name": "Next.js",
     "url": "https://nextjs.org",
-    "avatar": "https://nextjs.org/api/docs-og",
+    "avatar": "/images/next-stamp.svg",
     "description": "React 应用框架，支持服务端渲染和静态生成",
     "themeColor": "#000000"
   },
@@ -35,7 +35,7 @@ export const friendsData = [
     "id": 5,
     "name": "Tailwind CSS",
     "url": "https://tailwindcss.com",
-    "avatar": "https://tailwindcss.com/_next/static/media/social-square.b622e290e82093c36cca57092ffe494f.jpg",
+    "avatar": "/images/tailwind-stamp.svg",
     "description": "实用优先的 CSS 框架",
     "themeColor": "#06B6D4"
   },

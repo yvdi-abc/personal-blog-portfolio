@@ -30,7 +30,6 @@ body:has(.book[open]) { overflow:hidden; }
 .bottom { min-height:54px; justify-content:space-between; font:600 15px var(--font-sans); }
 .bottom button { color:#8a3f2b; min-height:44px; }
 .help { font-size:12px; color:#735c48; }
-.complete { padding:14px; font:700 16px/1.6 var(--font-serif); color:#9c392b; border:4px double; text-align:center; transform:rotate(-2deg); background:#fce1bc; }
 @media(max-width:390px) {
   .book > div { padding:20px 14px 14px 24px; }
   .story { margin:8px 0; }
@@ -44,3 +43,13 @@ body:has(.book[open]) { overflow:hidden; }
 }
 @keyframes openBook { from { opacity:0; transform:translateY(18px) rotate(-5deg); } }
 @keyframes stamp { from { opacity:0; scale:1.5; } 65% {scale:.86} }
+.ticket > svg {width:100%; display:block; transform:rotate(-1deg);}
+.ticket button { margin:8px auto 0; display:flex; gap:8px; align-items:center; padding:10px 18px; font-size:14px; background:#934331; color:#fff5dc; border-radius:24px; }
+@media(max-height:680px) {
+  .book:has(.ticket) > div { padding-block:12px; }
+  .book:has(.ticket) .story { margin:5px 0; min-height:60px; }
+  .book:has(.ticket) .pet { max-width:66px; }
+  .book:has(.ticket) .stamps { gap:6px; padding:8px 0; }
+  .book:has(.ticket) .stamps span { width:36px; }
+  .book:has(.ticket) .bottom { min-height:40px; }
+}

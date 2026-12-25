@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import { Kitten } from "./CatJournal";
+import { Kitten } from "./Kitten";
 import { useMusic } from './MusicProvider';
 import { useRouter } from 'next/navigation';
 import { CardContainer, CardBody, CardItem } from '@/components/ui/3d-card';

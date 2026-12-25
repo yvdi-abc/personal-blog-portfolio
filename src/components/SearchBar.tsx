@@ -43,7 +43,7 @@ export default function SearchBar({ posts, chatters }: { posts: Post[]; chatters
 
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
-      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k" || document.querySelector("dialog[open], .zi-splash")) return;
+      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k" || document.querySelector("dialog[open]")) return;
       e.preventDefault();
       open();
     }

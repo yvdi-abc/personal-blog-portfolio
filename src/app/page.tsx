@@ -1,4 +1,5 @@
 import Landscape from "@/components/Landscape";
+import Fishing from "@/components/Fishing";
 import Wander from "@/components/Wander";
 import SearchBar from "@/components/SearchBar";
 import ProfileCard from "@/components/ProfileCard";
@@ -36,9 +37,10 @@ export default async function Home() {
       <div className="w-full max-w-6xl mx-auto mt-4 md:mt-24 px-4 sm:px-6 md:px-20 min-[1240px]:px-10 relative z-10">
         <section className="panorama mb-6">
           <Landscape />
+          <Fishing albums={albums} />
           <div className="relative z-10">
-            <div className="home-kicker">YVDI / PERSONAL SPACE</div>
-            <h1 className="home-title">把日常整理成<br />可以漫游的地方。</h1>
+            <div className="home-kicker">今天也在摸鱼…</div>
+            <h1 className="home-title">Yvdi の小窝</h1>
             <p className="home-subtitle">文章、照片、音乐和正在发生的想法，都从这里出发。</p>
             <Wander routes={[
               ...allPosts.map(post => `/blog/${post.slug}`),
@@ -46,8 +48,8 @@ export default async function Home() {
               "/photowall", "/projects", "/music",
             ]} />
           </div>
+          <SearchBar posts={allPosts} chatters={chatters} />
         </section>
-        <SearchBar posts={allPosts} chatters={chatters} />
 
         <HomeAnimationWrapper>
           {/* 第一行：个人信息 + 播放器 */}
@@ -69,39 +71,28 @@ export default async function Home() {
             </div>
           </HomeSection>
 
-          {/* 主内容区：照片墙 + 三个小组件（天气、日夜、背景）*/}
           <HomeSection>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-              {/* 左侧：大照片墙 */}
-              <div className="col-span-1 lg:col-span-6">
-                <PhotoWallPreview albums={albums} />
-              </div>
-
-              {/* 右侧：三个功能小组件 */}
-              <div className="col-span-1 lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <ThemeToggleBlock />
-                <WebcamModeBlock />
-                <WeatherWidget />
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <PhotoWallPreview albums={albums} />
+              <LatestPostsCarousel posts={top5Posts} />
+              <LatestChatterCarousel chatters={chatters} />
             </div>
           </HomeSection>
 
-          {/* 文章和说说（左）+ 四个带图小组件（右）*/}
           <HomeSection>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-              {/* 左侧：文章和说说 */}
-              <div className="col-span-1 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <LatestPostsCarousel posts={top5Posts} />
-                <LatestChatterCarousel chatters={chatters} />
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <ProjectsBlock projectCount={projects.length} />
+              <FriendsBlock />
+              <TimelineBlock />
+              <ContactBlock />
+            </div>
+          </HomeSection>
 
-              {/* 右侧：四个带图的小组件 */}
-              <div className="col-span-1 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <ProjectsBlock projectCount={projects.length} />
-                <FriendsBlock />
-                <TimelineBlock />
-                <ContactBlock />
-              </div>
+          <HomeSection>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <ThemeToggleBlock />
+              <WebcamModeBlock />
+              <WeatherWidget />
             </div>
           </HomeSection>
 

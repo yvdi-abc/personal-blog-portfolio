@@ -45,7 +45,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
   const currentAlbum = albums[displayed] ?? albums[0];
 
   return (
-    <CardContainer className="w-full min-h-[200px] sm:min-h-[220px]">
+    <CardContainer className="w-full min-h-[250px] md:min-h-[320px] h-full">
       <CardBody className="w-full h-full">
         <CardItem
           translateZ="50"
@@ -53,7 +53,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
         >
           <Link
             href={`/photowall?album=${encodeURIComponent(currentAlbum.id)}`}
-            className="w-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 relative group min-h-[200px] sm:min-h-[220px] flex-shrink-0 block"
+            className="w-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 relative group min-h-[250px] md:min-h-[320px] h-full flex-shrink-0 block"
           >
             {/* 背景图片轮播 */}
             <AnimatePresence initial={false}>
@@ -76,7 +76,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
             <div className="absolute inset-0 bg-black/30 dark:bg-black/50 group-hover:bg-black/10 transition-colors duration-500 z-10"></div>
 
             {/* 文字内容 */}
-            <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 right-6 z-20">
+            <div className="absolute bottom-10 left-4 sm:bottom-12 sm:left-6 right-6 z-20">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentAlbum.id}
@@ -87,7 +87,7 @@ export default function PhotoWallPreview({ albums }: { albums: Album[] }) {
                 >
                   <CardItem translateZ="60" className="flex items-center gap-2 mb-2">
                     <span className="px-2 py-1 bg-pink-500/80 backdrop-blur-lg rounded-full text-[10px] text-white font-black uppercase tracking-widest shadow-lg">
-                      Gallery
+                      相册
                     </span>
                     <span className="text-[10px] text-white/80 font-mono">
                       {currentAlbum.photos.length} 张照片

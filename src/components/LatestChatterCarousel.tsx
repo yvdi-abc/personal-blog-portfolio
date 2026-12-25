@@ -26,10 +26,10 @@ export default function LatestChatterCarousel({ chatters }: { chatters: Chatter[
 
   if (!chatters || chatters.length === 0) {
     return (
-      <CardContainer className="w-full h-full min-h-[220px]">
+      <CardContainer className="w-full h-full min-h-[250px] md:min-h-[320px]">
         <CardBody className="w-full h-full">
           <CardItem translateZ="50" className="w-full h-full">
-            <div className="w-full h-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[220px] flex flex-col items-center justify-center p-6">
+            <div className="w-full h-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[250px] md:min-h-[320px] flex flex-col items-center justify-center p-6">
               <p className="text-slate-500 dark:text-slate-400 text-sm">暂无碎语</p>
             </div>
           </CardItem>
@@ -47,13 +47,13 @@ export default function LatestChatterCarousel({ chatters }: { chatters: Chatter[
   };
 
   return (
-    <CardContainer className="w-full h-full min-h-[220px]">
+    <CardContainer className="w-full h-full min-h-[250px] md:min-h-[320px]">
       <CardBody className="w-full h-full">
         <CardItem
           translateZ="50"
           className="w-full h-full"
         >
-          <div className="w-full h-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[220px] flex flex-col">
+          <div className="w-full h-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[250px] md:min-h-[320px] flex flex-col">
             <Link href={`/chatter/${currentChatter.slug}`} className="absolute inset-0 z-20" aria-label={`查看碎语: ${currentChatter.title}`} />
 
             <AnimatePresence mode="wait">
@@ -73,8 +73,8 @@ export default function LatestChatterCarousel({ chatters }: { chatters: Chatter[
 
             <div className="relative z-10 flex flex-col justify-center p-6 md:p-8 h-full pointer-events-none w-full md:w-[85%]">
               <CardItem translateZ="60" className="flex items-end gap-2 mb-2">
-                <span className="text-[10px] font-black text-indigo-400 uppercase tracking-widest bg-black/30 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10 shadow-sm">
-                  Records
+                <span className="text-[10px] font-black text-teal-100 uppercase tracking-widest bg-black/30 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10 shadow-sm">
+                  碎语
                 </span>
                 {currentChatter.date && (
                   <span className="text-[11px] font-mono text-slate-300 drop-shadow-md">

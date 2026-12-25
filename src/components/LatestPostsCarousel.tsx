@@ -31,13 +31,13 @@ export default function LatestPostsCarousel({ posts }: { posts: any[] }) {
   const postCover = currentPost.cover || 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&h=600&fit=crop';
 
   return (
-    <CardContainer className="w-full h-full min-h-[420px]">
+    <CardContainer className="w-full h-full min-h-[250px] md:min-h-[320px]">
       <CardBody className="w-full h-full">
         <CardItem
           translateZ="50"
           className="w-full h-full"
         >
-          <div className="md:col-span-4 rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[420px] h-full flex flex-col">
+          <div className="md:col-span-4 rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[250px] md:min-h-[320px] h-full flex flex-col">
 
             {/* 整个卡片的点击跳转区域 */}
             <Link href={currentPost.slug === 'none' ? '#' : `/blog/${currentPost.slug}`} className="absolute inset-0 z-20" aria-label={`阅读 ${currentPost.title}`} />
@@ -60,7 +60,7 @@ export default function LatestPostsCarousel({ posts }: { posts: any[] }) {
             {/* 文本内容区 */}
             <div className="relative z-10 flex flex-col justify-end p-6 w-full mt-auto h-full pointer-events-none">
               <CardItem translateZ="60" className="flex items-center gap-2 mb-3">
-                <span className="px-3 py-1 bg-indigo-500/80 backdrop-blur-lg rounded-full text-[10px] text-white font-black uppercase tracking-widest shadow-lg">Latest Insight</span>
+                <span className="px-3 py-1 bg-teal-800/90 backdrop-blur-lg rounded-full text-[10px] text-white font-black uppercase tracking-widest shadow-lg">博客</span>
                 {currentPost.date && (
                   <span className="px-2 py-1 bg-black/40 backdrop-blur-md border border-white/20 rounded-full text-[10px] text-white/90 font-mono tracking-wider">
                     {currentPost.date}

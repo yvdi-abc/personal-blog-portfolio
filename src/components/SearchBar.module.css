@@ -1,14 +1,14 @@
 .shell {
   --paper:#f6fcfa; --ink:#113c3a; --sub:#456965; --wash:#ddf1ea; --line:#35635d26;
-  max-width:680px; margin:0 auto 32px; font-family:var(--font-sans);
+  position:relative; z-index:11; width:min(48%,390px); margin:22px 0 0; font-family:var(--font-sans);
 }
 :global(.dark) .shell {
   --paper:#102a30; --ink:#e4fff9; --sub:#a0c6c4; --wash:#204345; --line:#a5efe533;
 }
 .shell button { cursor:pointer; }
-.trigger, .field, .list a, .caption { display:flex; align-items:center; gap:14px; }
+.trigger, .field, .list a, .caption { display:flex; align-items:center; gap:10px; }
 .trigger {
-  width:100%; padding:0 20px; height:58px; border-radius:20px; color:var(--sub);
+  font-size:14px; width:100%; padding:0 14px; height:48px; border-radius:14px; color:var(--sub);
   background:color-mix(in srgb,var(--paper) 88%,transparent); border:1px solid var(--line);
   box-shadow:0 8px 28px #072f3710,inset 0 1px #ffffff20;
 }
@@ -33,8 +33,9 @@ body:has(.panel[open]) { overflow:hidden; }
 .list small { font-size:12px; color:var(--sub); text-align:right; }
 .list mark { background:#ffe1a4; color:#553313; border-radius:3px; }
 .empty { padding:32px 0; text-align:center; }
-@media(max-width:767px) {
-  .trigger { padding:0 16px; gap:10px; font-size:14px; height:52px; }
+@media(max-width:960px) {
+  .shell { width:min(100%,330px); }
+  .trigger { padding:0 16px; gap:10px; font-size:14px; height:44px; }
   .trigger kbd, .caption span { display:none; }
   .trigger svg:last-child { display:block; margin-left:auto; }
   .panel { top:3dvh; border-radius:19px; }

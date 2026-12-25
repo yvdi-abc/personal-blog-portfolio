@@ -249,7 +249,7 @@ body {
 }
 .panorama::after { background: linear-gradient(90deg,var(--sky) 40%, transparent 71%); }
 .dark .panorama { --sky: #102f34; color: #effffc; }
-.home-kicker { font: 600 11px monospace; letter-spacing: .18em; color: #136760; }
+.home-kicker { font: 600 14px var(--font-sans); letter-spacing: .08em; color: #136760; }
 .dark .home-kicker { color: #93dbca; }
 .home-title { font: 600 clamp(34px,4vw,52px)/1.18 var(--font-serif); margin: 14px 0; letter-spacing: -.035em; }
 .home-subtitle { font-size: 14px; line-height: 1.7; max-width: 40%; }
@@ -260,11 +260,11 @@ body {
 }
 .dark .wander { background: #a7ead8; color: #103b39; }
 @media (max-width: 767px) {
-  .panorama { padding: 24px 18px clamp(118px, 26vw, 200px); border-radius: 22px; }
+  .panorama { padding: 24px 18px clamp(148px, 29vw, 215px); border-radius: 22px; }
   .panorama::after { background: linear-gradient(var(--sky) 48%, transparent 73%); }
   .home-title { font-size: min(9vw,40px); }
   .home-subtitle { max-width: 24em; text-wrap: pretty; }
-  .home-kicker { font-size: 10px; }
+  .home-kicker { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .wander svg { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -286,5 +286,5 @@ body {
   }
 }
 @media (max-width: 350px) {
-  .home-kicker { letter-spacing: .08em; font-size: 9px; }
+  .home-kicker { letter-spacing: .04em; font-size: 12px; }
 }

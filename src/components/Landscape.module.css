@@ -7,15 +7,13 @@
   --tone13:#091f32; --tone14:#aecbd6;
 }
 :global(.dark) .stars { opacity:.8; }
-@media(max-width:767px){ .scene { width:max(100%,min(110vw,440px)); height:auto; } }
+@media(max-width:767px){ .scene { width:max(100%,min(110vw,440px)); height:auto; mask-image:linear-gradient(transparent,#000 30%); } }
 @media(prefers-reduced-motion:no-preference){
   .scene { transform-origin:right bottom; animation:arrive 3s ease-out; }
-  .boat { animation:sail 18s ease-in-out infinite alternate; }
   .birds { animation:glide 12s ease-in-out infinite alternate; }
   .ripples { animation:shine 3s ease-in-out infinite alternate; }
   :global(.dark) .stars { animation:shine 5s ease-in-out infinite alternate; }
 }
 @keyframes arrive { from { transform:scale(1.05); } }
-@keyframes sail { from { transform:translate(434px,262px); } to { transform:translate(520px,256px); } }
 @keyframes glide { to { transform:translate(46px,-20px); } }
 @keyframes shine { to { opacity:.4; } }

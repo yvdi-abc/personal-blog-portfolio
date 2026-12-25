@@ -33,7 +33,7 @@ body:has(.panel[open]) { overflow:hidden; }
 .list small { font-size:12px; color:var(--sub); text-align:right; }
 .list mark { background:#ffe1a4; color:#553313; border-radius:3px; }
 .empty { padding:32px 0; text-align:center; }
-@media(max-width:960px) {
+@media(max-width:1023px) {
   .shell { width:min(100%,330px); }
   .trigger { padding:0 16px; gap:10px; font-size:14px; height:44px; }
   .trigger kbd, .caption span { display:none; }
@@ -42,6 +42,10 @@ body:has(.panel[open]) { overflow:hidden; }
   .list { max-height:min(48dvh,360px); }
   .list a { gap:9px; padding:12px 8px; }
   .list a:has(small) > svg { display:none; }
+}
+@media(max-width:360px) {
+  .trigger { padding:0 12px; font-size:13px; }
+  .trigger svg:last-child { display:none; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .trigger, .list a, .list a svg:last-child { transition:transform .24s,background .2s; }

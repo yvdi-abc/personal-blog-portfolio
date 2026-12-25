@@ -53,6 +53,7 @@ interface MusicContextType {
   duration: number;
   currentLyric: string;
   isLoading: boolean;
+  retryPlaylist: () => void;
   togglePlay: () => void;
   nextSong: () => void;
   prevSong: () => void;
@@ -75,6 +76,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentLyric, setCurrentLyric] = useState("正在连接音乐服务...");
+  const [requestId, setRequestId] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [playMode, setPlayMode] = useState<'loop' | 'single' | 'random'>('loop');
   const [volume, setVolume] = useState(0.8);
@@ -97,7 +99,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let isMounted = true;
 
-    const fetchMusicData = async () => {
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const fetchMusicData = async (retry = true) => {
       try {
         const musicIds = siteConfig.musicIds || [];
 
@@ -109,6 +112,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
         // 使用后端 API 获取音乐数据
         const res = await fetch(`/api/music?ids=${musicIds.join(',')}`);
+        if (!res.ok) throw new Error("Playlist unavailable");
         const results = await res.json();
 
         const songs: Song[] = results
@@ -122,17 +126,17 @@ export function MusicProvider({ children }: { children: ReactNode }) {
             lyrics: song.lrc ? parseLrc(song.lrc) : []
           }));
 
+        if (!isMounted) return;
+        if (!songs.length) throw new Error("Empty playlist");
+        setPlaylist(songs);
+        setCurrentLyric("点击播放按钮开始");
+        setIsLoading(false);
+      } catch {
         if (isMounted) {
-          if (songs.length > 0) {
-            setPlaylist(songs);
-            setCurrentLyric("点击播放按钮开始");
-          } else {
-            setCurrentLyric("无法加载音乐");
+          if (retry) {
+            retryTimer = setTimeout(() => fetchMusicData(false), 1500);
+            return;
           }
-          setIsLoading(false);
-        }
-      } catch (error) {
-        if (isMounted) {
           setIsLoading(false);
           setCurrentLyric("音乐加载失败");
         }
@@ -140,8 +144,11 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     };
 
     fetchMusicData();
-    return () => { isMounted = false; };
-  }, []);
+    return () => {
+      isMounted = false;
+      clearTimeout(retryTimer);
+    };
+  }, [requestId]);
 
   // 客户端挂载后随机选择第一首歌
   useEffect(() => {
@@ -330,6 +337,11 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         duration,
         currentLyric,
         isLoading,
+        retryPlaylist: () => {
+          if (isLoading || playlist.length) return;
+          setIsLoading(true);
+          setRequestId(id => id + 1);
+        },
         togglePlay,
         nextSong,
         prevSong,

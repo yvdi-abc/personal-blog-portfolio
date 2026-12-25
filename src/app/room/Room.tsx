@@ -1,0 +1,148 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Eye, EyeOff, Moon, Pause, Play, SkipBack, SkipForward, Sun, X } from "lucide-react";
+import { Kitten } from "@/components/Kitten";
+import { useMusic } from "@/components/MusicProvider";
+import s from "./room.module.css";
+
+const places = [
+  { x:87, y:75, hint:"窗边有两只尖耳朵。" },
+  { x:41, y:37, hint:"谁占了我的凳子？" },
+  { x:49, y:71, hint:"花瓶旁边好像有什么在动。" },
+  { x:13, y:44, hint:"纸箱又在打呼噜了。" },
+];
+const moods = ["白天","傍晚","夜里"];
+const tea = ["茶还烫。吹一吹。","嘘，杯子底下有个小爪印。","三花：我只拿它洗过一次脚。"];
+function lightNow(){
+  const hour = new Date().getHours();
+  return hour < 6 || hour >= 19 ? 2 : hour >= 17 ? 1 : 0;
+}
+
+export default function Room({title,date}:{title:string;date:string}) {
+  const [mode,setMode] = useState(0);
+  const [manual,setManual] = useState(false);
+  const [lit,setLit] = useState(false);
+  const [rain,setRain] = useState(false);
+  const [tips,setTips] = useState(false);
+  const [boat,setBoat] = useState(false);
+  const [cat,setCat] = useState(0);
+  const [drawer,setDrawer] = useState(false);
+  const [hat,setHat] = useState(false);
+  const [cups,setCups] = useState(0);
+  const [message,setMessage] = useState("三花躲起来了。纸箱里有动静……");
+  const scroll = useRef<HTMLDivElement>(null);
+  const radio = useRef<HTMLDialogElement>(null);
+  const {currentSong,isPlaying,isLoading,togglePlay,prevSong,nextSong,retryPlaylist} = useMusic();
+
+  useEffect(()=>{
+    try { setHat(localStorage.getItem("calico-hat")==="on"); } catch {}
+    const center=()=>{
+      const el=scroll.current;
+      if(el) el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;
+    };
+    center();
+    window.addEventListener("resize",center);
+    return ()=>window.removeEventListener("resize",center);
+  },[]);
+  useEffect(()=>{
+    if(manual) return;
+    setMode(lightNow());
+    const timer=setInterval(()=>setMode(lightNow()),60000);
+    return ()=>clearInterval(timer);
+  },[manual]);
+
+  function pan(amount:number){
+    const el=scroll.current;
+    if(!el) return;
+    el.scrollBy({left:amount*el.clientWidth*.76,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  }
+  function findCat(){
+    if (cat===3) setDrawer(true);
+    setMessage(cat===3?"抓到啦！左边抽屉里有东西。":places[cat].hint);
+    setCat((cat+1)%places.length);
+  }
+  function takeFish(){
+    setDrawer(false);
+    setHat(true);
+    setCat(2);
+    const el = scroll.current;
+    if (el) el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;
+    try {
+      localStorage.setItem("calico-hat","on");
+      setMessage("戴好啦！回首页看看导航里的我。");
+    } catch { setMessage("戴好啦！"); }
+  }
+  function changeLight(){
+    const next=(mode+1)%3;
+    setMode(next);
+    setManual(true);
+    setMessage(["太阳晒到屁股啦。","晚霞像橘子汽水。","天黑了，试试桌上的红灯。"][next]);
+  }
+  const spot=places[cat];
+  return <main className={s.room} data-light={mode} data-tips={tips}>
+    <header className={s.head}>
+      <Link href="/"><ArrowLeft size={17}/> 回首页</Link>
+      <h1>三花在家吗？</h1>
+      <button onClick={changeLight} aria-label="切换时段">{mode===2?<Moon size={17}/>:<Sun size={17}/>}{moods[mode]}</button>
+      <button aria-pressed={tips} onClick={()=>setTips(!tips)}>{tips?<EyeOff size={17}/>:<Eye size={17}/>}提示</button>
+    </header>
+    <div className={s.viewport} ref={scroll} tabIndex={0} aria-label="书桌全景">
+      <div className={s.art}>
+        <Image className={s.paint} src="/images/lakeside.png" priority width={1536} height={1024} sizes="(max-width: 960px) 960px, 1200px" alt="湖边的书桌，窗前摊着日记，左边是收音机，右边是台灯和纸箱"/>
+        <div className={s.window}>
+          {mode!==0 && <i className={s.orb}/>}
+          {rain && <div className={s.rain}/>}
+          {boat && <svg className={s.sail} viewBox="0 0 60 36" aria-hidden="true"><path d="M1 20L30 3 58 20 44 32H13Z" fill="#fff2bb" stroke="#814839"/><path d="M1 20L44 32 58 20 13 32Z" fill="#fff" stroke="#814839"/></svg>}
+        </div>
+        {lit && <div className={s.glow}/>}
+        <Link className={s.photo} href="/photowall" aria-label="相框：照片墙"><b>照片墙</b></Link>
+        <Link className={s.shelf} href="/blog" aria-label="书架：博客"><b>博客</b></Link>
+        <Link className={s.diary} href="/chatter" aria-label="日记：碎语">
+          <span>{date}<br/>{title.slice(0,12)}</span><b>翻日记</b>
+        </Link>
+        <button className={s.chime} aria-pressed={rain} onClick={()=>{setRain(!rain);setMessage(rain?"雨停了。":"风铃一晃，雨就来了。");}} aria-label="风铃：切换下雨"><b>风铃</b></button>
+        <button className={s.lamp} aria-pressed={lit} onClick={()=>{setLit(!lit);setMessage(lit?"啪嗒。":"这盏灯有点偏心，只照着我的茶。");}} aria-label="台灯开关"><b>台灯</b></button>
+        <button className={s.cup} onClick={()=>{setMessage(tea[cups%3]);setCups(cups+1);}} aria-label="喝一口茶">
+          <i key={cups}>{cups%3===2?"🐾":"♨"}</i><b>喝口茶</b>
+        </button>
+        <button className={s.paper} aria-pressed={boat} onClick={()=>{setBoat(!boat);setMessage(boat?"小船回来了。":"快看湖面！");}} aria-label="纸船下水"><b>放小船</b></button>
+        <button className={s.radio} aria-label="打开收音机" onClick={()=>radio.current?.showModal()}>
+          {isPlaying && <i>♫</i>}<b>收音机</b>
+        </button>
+        <button className={s.drawer} aria-label="拉开左边抽屉" onClick={()=>{
+          if(drawer) takeFish();
+          else setMessage("抽屉卡住了。先陪三花玩一圈吧。");
+        }}>
+          {drawer && <span><svg viewBox="0 0 120 52" aria-hidden="true">
+            <path fill="#69c4bb" stroke="#442e26" strokeWidth="4" d="M8 26Q26-6 82 20L108 6 104 44 82 31Q32 58 8 26Z"/>
+            <circle cx="30" cy="25" r="5" fill="#352825"/><path d="M48 15q10 11 0 22" stroke="#285554" strokeWidth="4" fill="none"/>
+          </svg></span>}
+          <b>小抽屉</b>
+        </button>
+        <button className={s.cat} style={{left:spot.x+"%",top:spot.y+"%"}} key={cat} onClick={findCat} aria-label="找到三花">
+          <Kitten path="/" hat={hat} sleepy={cat===2}/><b>三花</b>
+        </button>
+      </div>
+    </div>
+    <div className={s.note}>
+      <button aria-label="向左逛" onClick={()=>pan(-1)}><ChevronLeft/></button>
+      <p aria-live="polite">{message}<small>左右滑动，逛逛书桌两边</small></p>
+      <button aria-label="向右逛" onClick={()=>pan(1)}><ChevronRight/></button>
+    </div>
+    <dialog ref={radio} className={s.tuner} aria-label="窗边电台" onClick={e=>{if(e.target===radio.current) radio.current.close();}}>
+      <div>
+        <button aria-label="关掉面板" onClick={()=>radio.current?.close()}><X size={18}/></button>
+        <Link href="/music">窗边电台 ↗</Link>
+        <div className={s.dial}><strong>{currentSong?.title || (isLoading?"正在调频…":"暂时没信号")}</strong><p>{currentSong?.artist}</p></div>
+        {currentSong ? <div className={s.keys}>
+          <button aria-label="上一首" onClick={prevSong}><SkipBack/></button>
+          <button aria-label={isPlaying?"暂停":"播放"} onClick={togglePlay}>{isPlaying?<Pause/>:<Play/>}</button>
+          <button aria-label="下一首" onClick={nextSong}><SkipForward/></button>
+        </div> : !isLoading && <button onClick={retryPlaylist}>重新加载歌单</button>}
+      </div>
+    </dialog>
+  </main>;
+}

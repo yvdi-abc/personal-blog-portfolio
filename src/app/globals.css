@@ -288,3 +288,19 @@ body {
 @media (max-width: 350px) {
   .home-kicker { letter-spacing: .04em; font-size: 12px; }
 }
+.home-doors { display:flex; align-items:center; gap:12px; margin-top:18px; }
+.home-doors .wander { margin:0; }
+.room-door {
+  display:inline-flex; align-items:center; gap:7px; height:44px; padding:0 16px;
+  color:#542f20; background:#ffcf90; border:1px solid #be8155; border-radius:12px 15px 13px 10px;
+  font-size:14px; font-weight:700; box-shadow:0 3px #a46042; transform:rotate(-2deg);
+}
+.room-door:active { transform:translateY(3px); box-shadow:none; }
+@media(prefers-reduced-motion:no-preference) {
+  .room-door svg { transition:transform .25s; }
+  .room-door:hover svg { transform:rotate(-14deg) translateX(-2px); }
+}
+@media(max-width:365px) {
+  .home-doors { gap:8px; }
+  .home-doors .wander,.room-door { padding-inline:11px; }
+}

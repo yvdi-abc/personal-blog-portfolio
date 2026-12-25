@@ -38,7 +38,7 @@ export default function CatJournal({links,path,open,close,hat,setHat}:Props){
       setHat(localStorage.getItem("calico-hat")==="on");
       setUnlocked(localStorage.getItem("calico-hat")!==null);
     } catch {}
-  },[setHat]);
+  },[setHat,path]);
   useEffect(()=>{
     setPets(0);
     const hour = new Date().getHours();

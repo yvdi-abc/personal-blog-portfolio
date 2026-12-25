@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { DoorOpen } from "lucide-react";
 import Landscape from "@/components/Landscape";
 import Fishing from "@/components/Fishing";
 import Wander from "@/components/Wander";
@@ -39,11 +41,14 @@ export default async function Home() {
             <div className="home-kicker">今天也在摸鱼…</div>
             <h1 className="home-title">Yvdi の小窝</h1>
             <p className="home-subtitle">文章、照片、音乐和正在发生的想法，都从这里出发。</p>
-            <Wander routes={[
+            <div className="home-doors">
+              <Link href="/room" className="room-door"><DoorOpen size={18}/>进小屋</Link>
+              <Wander routes={[
               ...allPosts.map(post => `/blog/${post.slug}`),
               ...chatters.map(item => `/chatter/${item.slug}`),
               "/photowall", "/projects", "/music",
-            ]} />
+              ]} />
+            </div>
           </div>
           <SearchBar posts={allPosts} chatters={chatters} />
         </section>

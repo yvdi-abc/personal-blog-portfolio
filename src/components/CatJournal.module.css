@@ -47,6 +47,7 @@ body:has(.book[open]) { overflow:hidden; }
 .ticket button { margin:8px auto 0; display:flex; gap:8px; align-items:center; padding:10px 18px; font-size:14px; background:#934331; color:#fff5dc; border-radius:24px; }
 @media(max-height:680px) {
   .book:has(.ticket) > div { padding-block:12px; }
+  .book:has(.ticket) .close { top:0; right:5px; }
   .book:has(.ticket) .story { margin:5px 0; min-height:60px; }
   .book:has(.ticket) .pet { max-width:66px; }
   .book:has(.ticket) .stamps { gap:6px; padding:8px 0; }

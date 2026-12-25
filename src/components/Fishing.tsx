@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { RotateCcw, X } from "lucide-react";
@@ -11,7 +12,8 @@ export default function Fishing({ albums }: { albums: Album[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const bag = useRef<number[]>([]);
   const [index, setIndex] = useState(-1);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [original, setOriginal] = useState(false);
   const photos = Array.from(new Map(albums.flatMap(a =>
     a.photos.map(p => [p.url, { ...p, id: a.id, title: a.title }] as const)
   )).values());
@@ -28,9 +30,14 @@ export default function Fishing({ albums }: { albums: Album[] }) {
       if (bag.current.at(-1) === index) bag.current.reverse();
     }
     setIndex(bag.current.pop()!);
-    setFailed(false);
+    setOriginal(false);
+    setStatus("loading");
     dialog.current?.showModal();
   }
+
+  const preview = photo?.url.startsWith("/gallery/") ? getImageProps({
+    src: photo.url, alt: "", width: 320, height: 320, loading: "eager",
+  }).props.src : photo?.url;
 
   return <>
     <button className={s.angler} aria-label="找小猫钓一张照片" onClick={fish} disabled={!photos.length}>
@@ -44,8 +51,12 @@ export default function Fishing({ albums }: { albums: Album[] }) {
       {photo && <div>
         <button className={s.close} aria-label="收起照片" onClick={() => dialog.current?.close()}><X size={19}/></button>
         <div className={s.frame} key={photo.url}>
-          {failed ? <p>这张溜走了，再试试？</p> :
-            <img src={photo.url} alt={photo.caption || photo.title} onError={() => setFailed(true)}/>}
+          {status !== "ready" && <p role="status">{status === "failed" ? "这张溜走了，再试试？" : "咬钩了，收线中…"}</p>}
+          {status !== "failed" && <img
+            src={original ? photo.url : preview} alt={photo.caption || photo.title}
+            onLoad={() => setStatus("ready")}
+            onError={() => original || preview === photo.url ? setStatus("failed") : setOriginal(true)}
+          />}
         </div>
         <div className={s.legend}>
           <Link href={"/photowall?album=" + encodeURIComponent(photo.id)} onClick={() => dialog.current?.close()}>{photo.title} ↗</Link>

@@ -34,6 +34,7 @@ body:has(.lake[open], .print[open]) { overflow:hidden; }
 .print > div { padding:14px 14px 0; }
 .close { position:absolute; right:21px; top:21px; background:#fffaf0; z-index:1; border-radius:50%; padding:11px; cursor:pointer; }
 .frame { background:#e8e8da; min-height:110px; display:grid; place-items:center; overflow:hidden; }
+.frame > * { grid-area:1/1; }
 .frame img { width:100%; max-height:64dvh; object-fit:contain; }
 .legend { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:15px 4px; }
 .legend a { font:600 21px var(--font-serif); }

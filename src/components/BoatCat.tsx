@@ -17,15 +17,7 @@ export default function BoatCat() {
       <path d="M82 84Q104 103 142 86" stroke="#392f30" strokeWidth="13" fill="none"/>
       <path d="M82 84Q104 103 142 86" stroke="#ed6349" strokeWidth="8" fill="none"/>
       <circle cx="117" cy="97" r="7" fill="#f9bc45"/><path d="M117 98v4"/>
-      <g className={s.head}>
-        <path fill="#fff8e8" d="M67 51Q61 6 72 11L96 27Q111 23 127 27L151 10Q160 9 156 50C181 108 40 109 67 51Z"/>
-        <path fill="#efa35c" stroke="none" d="M69 50Q64 8 73 13L96 29L105 27Q101 54 67 57Z"/>
-        <path fill="#504348" stroke="none" d="M122 28L127 29L151 12Q158 10 154 52Q128 55 122 28"/>
-        <path stroke="none" fill="#f59c8c" d="M73 36l-1-16 13 12zm66-6 12-11-2 17z"/>
-        <path d="M78 66h9m51 0h9" stroke="#f79e86" strokeWidth="6"/>
-        <g className={s.eyes} fill="#392f30"><ellipse cx="92" cy="57" rx="3" ry="5"/><ellipse cx="135" cy="57" rx="3" ry="5"/></g>
-        <path d="M111 62h5l-2 2zM114 64q-4 8-10 2m10-2q4 8 10 2M72 61l-15-4m16 11-15 3m94-10 15-4m-15 11 14 3" fill="none" strokeWidth="2.4"/>
-      </g>
+      <CatHead />
       <path d="M136 115Q208 28 230 66" stroke="#fff1c5" strokeWidth="5" fill="none"/>
       <path d="M136 115Q208 28 230 66" strokeWidth="2.6" fill="none"/>
       <path d="M230 66L231 144" stroke="#fff6dc" strokeWidth="1.6"/>
@@ -38,4 +30,16 @@ export default function BoatCat() {
       <path d="M139 126q4-7 8-2t-8 10q-12-5-8-10t8 2" stroke="none" fill="#e56347"/>
     </g>
   </svg>;
+}
+
+export function CatHead({ sleepy = false }: { sleepy?: boolean }) {
+  return <g className={s.head}>
+        <path fill="#fff8e8" d="M67 51Q61 6 72 11L96 27Q111 23 127 27L151 10Q160 9 156 50C181 108 40 109 67 51Z"/>
+        <path fill="#efa35c" stroke="none" d="M69 50Q64 8 73 13L96 29L105 27Q101 54 67 57Z"/>
+        <path fill="#504348" stroke="none" d="M122 28L127 29L151 12Q158 10 154 52Q128 55 122 28"/>
+        <path stroke="none" fill="#f59c8c" d="M73 36l-1-16 13 12zm66-6 12-11-2 17z"/>
+        <path d="M78 66h9m51 0h9" stroke="#f79e86" strokeWidth="6"/>
+        {sleepy ? <path d="M85 57q7 7 14 0m29 0q7 7 14 0" fill="none"/> : <g className={s.eyes} fill="#392f30"><ellipse cx="92" cy="57" rx="3" ry="5"/><ellipse cx="135" cy="57" rx="3" ry="5"/></g>}
+        <path d="M111 62h5l-2 2zM114 64q-4 8-10 2m10-2q4 8 10 2M72 61l-15-4m16 11-15 3m94-10 15-4m-15 11 14 3" fill="none" strokeWidth="2.4"/>
+      </g>;
 }

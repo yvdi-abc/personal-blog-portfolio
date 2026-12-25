@@ -9,6 +9,7 @@ import { useTheme } from './ThemeProvider';
 import { Sun, Moon, House, BookOpen, Layers, Images, Music, Feather, History, Users, User, Mail, Menu, X, Compass, LayoutGrid } from 'lucide-react';
 
 import s from "./Navbar.module.css";
+import CatJournal, { Kitten } from "./CatJournal";
 
 const links = [
   { name: "首页", href: "/", icon: House },
@@ -24,6 +25,8 @@ const links = [
 ];
 
 export default function Navbar() {
+  const [journal, setJournal] = useState(false);
+  const [hat, setHat] = useState(false);
   const [showNav, setShowNav] = useState(true);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -106,9 +109,16 @@ export default function Navbar() {
     </div>;
   });
 
+  const cat = <button className={s.visit} aria-label="打开三花的串门手账" title="三花的串门手账"
+    onClick={() => { modal.current?.close(); setJournal(true); }}>
+    <Kitten key={pathname} path={pathname} hat={hat}/>
+  </button>;
+
   return <div className={s.root}>
+    <CatJournal links={links} path={pathname} open={journal} close={() => setJournal(false)} hat={hat} setHat={setHat}/>
     <header className={s.bar} data-hidden={!showNav}>
       <Link href="/" className={s.brand}>{siteConfig.author.name}<span>の</span>博客</Link>
+      {cat}
       <nav aria-label="主导航">
         {links.map(({ href, name }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}>
           {active(href) && <motion.span layoutId="nav-marker" className={s.marker}
@@ -118,18 +128,19 @@ export default function Navbar() {
       </nav>
       {themeButton}
     </header>
-    <motion.button className={s.trigger} aria-label="打开导航" aria-haspopup="dialog" aria-expanded={isMobileMenuOpen}
+    <motion.button className={s.trigger} data-hidden={!showNav} aria-label="打开导航" aria-haspopup="dialog" aria-expanded={isMobileMenuOpen}
       drag="y" dragConstraints={{top:0,bottom}} dragMomentum={false} dragElastic={0.08} style={{y:dragY}}
       onPointerDown={() => { dragging.current = false; }}
       onDragStart={() => { dragging.current = true; }}
       onClick={event => { if (event.detail && dragging.current) return; rawRotation.set(0); modal.current?.showModal(); setIsMobileMenuOpen(true); }}>
-      <Menu size={20}/>
+      <span className={s.peek}><Kitten key={pathname} path={pathname} hat={hat}/></span>
+      <Menu size={18}/>
     </motion.button>
     <dialog aria-label="网站导航" ref={modal} className={s.sheet} onClose={() => setIsMobileMenuOpen(false)}
       onClick={e => { if (e.target === modal.current) modal.current.close(); }}>
       <div>
         <div className={s.top}>
-          <strong>站内导航</strong>
+          <strong>站内导航</strong>{cat}
           {themeButton}
           <button className={s.round} aria-label="关闭导航" onClick={() => modal.current?.close()}><X size={20}/></button>
         </div>

@@ -12,10 +12,7 @@ import ThemeToggleBlock from "@/components/ThemeToggleBlock";
 import SiteDashboard from "@/components/SiteDashboard";
 import WeatherWidget from "@/components/WeatherWidget";
 import WebcamModeBlock from "@/components/WebcamModeBlock";
-import ProjectsBlock from "@/components/ProjectsBlock";
-import FriendsBlock from "@/components/FriendsBlock";
-import TimelineBlock from "@/components/TimelineBlock";
-import ContactBlock from "@/components/ContactBlock";
+import Clothesline from "@/components/Clothesline";
 import { HomeAnimationWrapper, HomeSection } from "@/components/HomeAnimationWrapper";
 import { getAlbums, getChatters, getPhotoCount, getProjects } from "@/lib/content-repository";
 import { getAllPosts } from "@/lib/posts";
@@ -82,12 +79,7 @@ export default async function Home() {
           </HomeSection>
 
           <HomeSection>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <ProjectsBlock projectCount={projects.length} />
-              <FriendsBlock />
-              <TimelineBlock />
-              <ContactBlock />
-            </div>
+            <Clothesline count={projects.length} />
           </HomeSection>
 
           <HomeSection>

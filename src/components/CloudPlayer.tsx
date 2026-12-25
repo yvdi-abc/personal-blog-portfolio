@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { Kitten } from "./CatJournal";
 import { useMusic } from './MusicProvider';
 import { useRouter } from 'next/navigation';
 import { CardContainer, CardBody, CardItem } from '@/components/ui/3d-card';
@@ -16,6 +17,16 @@ export default function CloudPlayer() {
   const { playlist, currentSong, isPlaying, progress, currentTime, duration, currentLyric, isLoading, retryPlaylist, togglePlay, nextSong, prevSong, handleSeek, playMode, togglePlayMode, isMuted, toggleMute } = useMusic();
   const [displayedLyric, setDisplayedLyric] = useState("");
   const router = useRouter();
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    function update() {
+      const hour = new Date().getHours();
+      setLate(hour >= 23 || hour < 6);
+    }
+    update();
+    const timer = setInterval(update, 60000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let i = 0;
@@ -144,6 +155,9 @@ export default function CloudPlayer() {
               onClick={() => router.push('/music')}
               className="h-full w-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl p-6 flex flex-col justify-between transition-all duration-700 relative group overflow-hidden cursor-pointer"
             >
+              {late && !isPlaying && <span aria-hidden className="absolute top-0 right-5 w-12 -rotate-6 pointer-events-none">
+                <Kitten path="/music" hat={false} sleepy/>
+              </span>}
               <div className={`absolute -top-20 -right-20 w-48 h-48 bg-indigo-500/20 blur-[50px] rounded-full transition-opacity duration-1000 ${isPlaying ? 'opacity-100' : 'opacity-30'}`}></div>
 
               <div className="flex items-center gap-5 relative z-10 mb-6 mt-2">

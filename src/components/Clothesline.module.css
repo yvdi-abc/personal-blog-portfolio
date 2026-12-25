@@ -1,0 +1,46 @@
+.yard { position:relative; padding:64px 1% 18px; }
+.pinwheel { position:absolute; display:flex; gap:8px; align-items:center; left:1%; top:0; cursor:pointer; font-size:14px; font-weight:600; color:#144b49; }
+:global(.dark) .pinwheel {color:#d7f8ed}
+.pinwheel svg { width:54px; height:54px; filter:drop-shadow(1px 4px 3px #0c233341); }
+.pinwheel::before { content:""; position:absolute; left:24px; top:25px; width:5px; height:42px; background:#aa784d; }
+.line { display:grid; grid-template-columns:repeat(4,1fr); gap:4%; position:relative; padding:6px 1.5% 0; }
+.line::before { content:""; position:absolute; inset:0 -1% auto; height:18px; border-top:3px solid #a5835a; border-radius:50%; box-shadow:inset 0 1px #ffdeaa; }
+.photo {
+  position:relative; display:block; padding:9px 9px 15px; text-align:center; color:#352d27;
+  background:#fff9e9; border-radius:3px; box-shadow:0 3px 2px #13222329,0 12px 20px #061f3026;
+  transform-origin:50% 0; rotate:-4deg; min-width:0;
+}
+.photo:nth-child(even){rotate:4deg; background:#f9efdc;}
+.photo:nth-child(3){rotate:-2deg;}
+.photo::before {
+  content:""; position:absolute; left:calc(50% - 6px); top:-19px; width:13px; height:36px; border-radius:3px;
+  z-index:2; background:linear-gradient(90deg,#9f673f,#f6cd90 22%,#d89b5c 85%,#956541);
+  border:1px solid #996541; box-shadow:1px 3px 3px #31180454; rotate:6deg;
+}
+.image { position:relative; aspect-ratio:1.18; background:#e9dec8; }
+.image img { object-fit:cover; }
+.image small { position:absolute; left:6px; bottom:6px; font-size:12px; color:white; background:#142829c9; padding:2px 6px; }
+.photo strong { display:block; margin:12px 0 4px; font:700 clamp(17px,2vw,23px) var(--font-serif); }
+.photo span { font-size:13px; color:#675c50; }
+.sock { position:absolute; right:12%; top:3px; width:42px; rotate:15deg; }
+@media(max-width:767px){
+  .line { grid-template-columns:repeat(2,1fr); gap:36px 8%; }
+  .photo {padding:6px 6px 10px}
+  .photo span { font-size:12px; }
+  .photo:nth-child(3)::after {content:""; position:absolute; top:-9px; left:-5%; width:226%; border-top:3px solid #bc935e; rotate:2deg; z-index:-1;}
+}
+@media(prefers-reduced-motion:no-preference){
+  .photo { transition:scale .2s, rotate .25s; }
+  .photo:is(:hover,:focus-visible) {scale:1.05;rotate:0deg;z-index:3;}
+  .yard[data-still=false] .pinwheel svg { animation:spin 1.7s ease-out; }
+  .yard[data-still=false] .photo { animation:swing 1.6s ease-out; }
+  .yard[data-wind="0"] .photo { animation-name:breeze; }
+  .yard .line .photo:nth-child(2){ animation-delay:90ms; }
+  .yard .line .photo:nth-child(3){ animation-delay:180ms; }
+  .yard .line .photo:nth-child(4){ animation-delay:270ms; }
+  .sock { animation:fly 1s ease-out; }
+}
+@keyframes spin { to {transform:rotate(1080deg)} }
+@keyframes swing { 20%{transform:rotate(-10deg) skewX(-3deg)} 48%{transform:rotate(5deg)} 74%{transform:rotate(-2deg)} }
+@keyframes breeze { 20%{transform:rotate(10deg)} 48%{transform:rotate(-6deg)} 74%{transform:rotate(2deg)} }
+@keyframes fly {from{transform:translate(-140px,-28px) rotate(-200deg); opacity:0}}

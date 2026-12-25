@@ -3,18 +3,33 @@
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useReducedMotion, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
 import { siteConfig } from "@/siteConfig";
 import { useTheme } from './ThemeProvider';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, House, BookOpen, Layers, Images, Music, Feather, History, Users, User, Mail, Menu, X, Compass, LayoutGrid } from 'lucide-react';
+
+import s from "./Navbar.module.css";
+
+const links = [
+  { name: "首页", href: "/", icon: House },
+  { name: "博客", href: "/blog", icon: BookOpen },
+  { name: "项目", href: "/projects", icon: Layers },
+  { name: "照片墙", href: "/photowall", icon: Images },
+  { name: "音乐", href: "/music", icon: Music },
+  { name: "碎语", href: "/chatter", icon: Feather },
+  { name: "时间轴", href: "/timeline", icon: History },
+  { name: "友链", href: "/friends", icon: Users },
+  { name: "关于", href: "/about", icon: User },
+  { name: "联系", href: "/contact", icon: Mail },
+];
 
 export default function Navbar() {
   const [showNav, setShowNav] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const { theme, toggleTheme } = useTheme();
+  const { resolvedTheme: theme, toggleTheme } = useTheme();
 
   // 物理引擎：菜单转动逻辑
   const wheelRef = useRef<HTMLDivElement>(null);
@@ -22,13 +37,15 @@ export default function Navbar() {
   const smoothRotation = useSpring(rawRotation, { stiffness: 200, damping: 25 });
   const inverseRotation = useTransform(smoothRotation, (r) => -r);
 
-  const handlePan = (event: any, info: PanInfo) => {
+  const rotating = useRef(false);
+  const handlePan = (_event: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     if (!wheelRef.current) return;
+    rotating.current = true;
     const rect = wheelRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    const currX = info.point.x;
-    const currY = info.point.y;
+    const currX = info.point.x - window.scrollX;
+    const currY = info.point.y - window.scrollY;
     const prevX = currX - info.delta.x;
     const prevY = currY - info.delta.y;
     const prevAngle = Math.atan2(prevY - centerY, prevX - centerX);
@@ -39,188 +56,98 @@ export default function Navbar() {
     rawRotation.set(rawRotation.get() + deltaAngle);
   };
 
-  // 物理引擎：手机端按钮拖拽逻辑
+  const modal = useRef<HTMLDialogElement>(null);
+  const [wheel, setWheel] = useState(false);
+  const dragging = useRef(false);
   const dragY = useMotionValue(0);
-  const [constraints, setConstraints] = useState({ top: 0, bottom: 0 });
+  const [bottom, setBottom] = useState(0);
+  const active = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const vh = window.innerHeight;
-      setConstraints({
-        top: 0,
-        bottom: Math.max(0, vh - 80)
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isMobileMenuOpen) rawRotation.set(0);
-  }, [isMobileMenuOpen, rawRotation]);
-
-  // 控制 PC 端导航栏
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          if (currentScrollY > lastScrollY && currentScrollY > 80) {
-            setShowNav(false);
-          } else {
-            setShowNav(true);
-          }
-          setLastScrollY(currentScrollY);
-          ticking = false;
-        });
-        ticking = true;
-      }
+    const resize = () => {
+      const limit = Math.max(0, window.innerHeight - 80);
+      setBottom(limit);
+      dragY.set(Math.min(limit, dragY.get()));
+      if (window.innerWidth >= 768) modal.current?.close();
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+    resize();
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, [dragY]);
 
-  const navLinks = [
-    { name: '首页', href: '/' },
-    { name: '博客', href: '/blog' },
-    { name: '项目', href: '/projects' },
-    { name: '照片墙', href: '/photowall' },
-    { name: '音乐', href: '/music' },
-    { name: '碎语', href: '/chatter' },
-    { name: '时间轴', href: '/timeline' },
-    { name: '友链', href: '/friends' },
-    { name: '关于', href: '/about' },
-    { name: '联系', href: '/contact' },
-  ];
+  useEffect(() => {
+    setShowNav(true);
+    modal.current?.close();
+    let previous = window.scrollY;
+    const scroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - previous) < 10 && y > 80) return;
+      setShowNav(y <= 80 || y < previous);
+      previous = y;
+    };
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, [pathname]);
 
-  const mobileNavLinks = navLinks;
+  const themeButton = <button className={s.round} onClick={toggleTheme}
+    aria-label={theme === "light" ? "切换到深色" : "切换到浅色"}>
+    {theme === "light" ? <Moon size={18}/> : <Sun size={18}/>}
+  </button>;
 
-  return (
-    <>
-      {/* PC端导航栏 */}
-      <header className={`hidden md:block w-full fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${showNav ? 'translate-y-0' : '-translate-y-full'} bg-white/40 dark:bg-slate-900/50 backdrop-blur-xl border-white/20 dark:border-white/5 shadow-sm`}>
-        <div className="w-[90%] max-w-6xl mx-auto h-16 flex items-center justify-between px-4 sm:px-[30px] box-border">
-          <Link href="/" className="text-xl font-black text-slate-800 dark:text-white tracking-tighter hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300">
-            {siteConfig.author.name}
-            <span className="text-indigo-500 mx-1">の</span>
-            博客
-          </Link>
-          <div className="flex items-center gap-4 lg:gap-8">
-            <nav className="flex gap-3 lg:gap-8 whitespace-nowrap text-sm font-bold">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href || pathname === `${link.href}/`;
-                return (
-                  <Link key={link.href} href={link.href} aria-current={isActive ? "page" : undefined} className={`relative py-1 transition-colors ${isActive ? 'text-teal-800 dark:text-teal-200' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}>
-                    {link.name}
-                    {isActive && <motion.span layoutId="nav-underline" transition={{ duration: reduceMotion ? 0 : 0.24, ease: "easeOut" }} className="absolute -bottom-1 inset-x-0 h-0.5 bg-teal-600 dark:bg-teal-300 rounded-full" />}
-                  </Link>
-                );
-              })}
-            </nav>
-            {/* 主题切换开关 */}
-            <div className="toggle-switch">
-              <label className="switch-label">
-                <input
-                  type="checkbox"
-                  aria-label="浅色主题" className="checkbox"
-                  checked={theme === 'light'}
-                  onChange={toggleTheme}
-                />
-                <span className="slider"></span>
-              </label>
-            </div>
-          </div>
+  const items = links.map(({ name, href, icon: Icon }, index) => {
+    const item = <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
+      onClick={() => modal.current?.close()}>
+      <Icon size={18} aria-hidden/>{name}
+    </Link>;
+    if (!wheel) return item;
+    const angle = index * 360 / links.length;
+    return <div key={href} className={s.slot} style={{ transform: "rotate("+angle+"deg) translateY(-180%) rotate("+(-angle)+"deg)" }}>
+      <motion.div style={{ rotate: inverseRotation }}>{item}</motion.div>
+    </div>;
+  });
+
+  return <div className={s.root}>
+    <header className={s.bar} data-hidden={!showNav}>
+      <Link href="/" className={s.brand}>{siteConfig.author.name}<span>の</span>博客</Link>
+      <nav aria-label="主导航">
+        {links.map(({ href, name }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}>
+          {active(href) && <motion.span layoutId="nav-marker" className={s.marker}
+            transition={{ duration: reduceMotion ? 0 : .32, ease: [.2,.8,.2,1] }}/>}
+          {name}
+        </Link>)}
+      </nav>
+      {themeButton}
+    </header>
+    <motion.button className={s.trigger} aria-label="打开导航" aria-haspopup="dialog" aria-expanded={isMobileMenuOpen}
+      drag="y" dragConstraints={{top:0,bottom}} dragMomentum={false} dragElastic={0.08} style={{y:dragY}}
+      onPointerDown={() => { dragging.current = false; }}
+      onDragStart={() => { dragging.current = true; }}
+      onClick={event => { if (event.detail && dragging.current) return; rawRotation.set(0); modal.current?.showModal(); setIsMobileMenuOpen(true); }}>
+      <Menu size={20}/>
+    </motion.button>
+    <dialog aria-label="网站导航" ref={modal} className={s.sheet} onClose={() => setIsMobileMenuOpen(false)}
+      onClick={e => { if (e.target === modal.current) modal.current.close(); }}>
+      <div>
+        <div className={s.top}>
+          <strong>站内导航</strong>
+          {themeButton}
+          <button className={s.round} aria-label="关闭导航" onClick={() => modal.current?.close()}><X size={20}/></button>
         </div>
-      </header>
-
-      {/* 📱 手机端：可拖拽吸附的触发球 */}
-      <div className="md:hidden">
-        <motion.button
-          aria-label="打开导航"
-          aria-expanded={isMobileMenuOpen}
-          drag="y"
-          dragConstraints={constraints}
-          dragElastic={0.1}
-          dragMomentum={false}
-          style={{ y: dragY }}
-          onClick={() => {
-            if (Math.abs(dragY.getVelocity()) < 10) {
-              setIsMobileMenuOpen(true);
+        {wheel ? <motion.nav key="wheel" className={s.wheel} ref={wheelRef} style={{ rotate: smoothRotation }} onPointerDown={() => { rotating.current = false; }} onPan={handlePan}
+          onClickCapture={event => {
+            if (event.detail && rotating.current) {
+              event.preventDefault();
+              event.stopPropagation();
             }
-          }}
-          className={`fixed top-4 right-4 w-11 h-11 bg-teal-900/95 backdrop-blur-xl rounded-full shadow-lg z-[60] flex items-center justify-center transition-all duration-500 border-y border-l border-white/30 touch-none ${isMobileMenuOpen ? 'translate-x-full opacity-0 pointer-events-none' : 'translate-x-0 opacity-100'}`}
-        >
-          <div className="flex flex-col gap-1 items-center justify-center">
-            <div className="w-4 h-0.5 bg-white/90 rounded-full"></div>
-            <div className="w-4 h-0.5 bg-white/90 rounded-full"></div>
-            <div className="w-4 h-0.5 bg-white/90 rounded-full"></div>
-          </div>
-        </motion.button>
-
-        {/* 居中展开的巨型全圆转轴 */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[65]"
-              />
-
-              <motion.div
-                initial={{ scale: 0.5, opacity: 0, rotate: -90 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                exit={{ scale: 0.5, opacity: 0, rotate: 90 }}
-                transition={{ type: 'spring', damping: 20, stiffness: 150 }}
-                className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] z-[70] pointer-events-none"
-              >
-                <motion.div
-                  ref={wheelRef}
-                  style={{ rotate: smoothRotation }}
-                  onPan={handlePan}
-                  className="w-full h-full rounded-full border border-white/30 dark:border-slate-500/50 bg-white/40 dark:bg-slate-800/50 backdrop-blur-3xl shadow-[0_0_50px_rgba(0,0,0,0.3)] pointer-events-auto relative cursor-grab active:cursor-grabbing"
-                >
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-slate-100 dark:bg-slate-700 border-4 border-slate-300 dark:border-slate-500 flex items-center justify-center shadow-inner z-10">
-                    <button onClick={() => setIsMobileMenuOpen(false)} className="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center text-white font-black shadow-lg hover:bg-red-500 hover:rotate-90 transition-all duration-300 active:scale-95">
-                      ✕
-                    </button>
-                  </div>
-
-                  {mobileNavLinks.map((link, index) => {
-                    const isActive = pathname === link.href || pathname === `${link.href}/`;
-                    const angle = index * (360 / mobileNavLinks.length);
-
-                    return (
-                      <div
-                        key={link.href}
-                        className="absolute top-1/2 left-1/2 w-14 h-14 -ml-7 -mt-7 flex items-center justify-center"
-                        style={{
-                          transform: `rotate(${angle}deg) translateY(-115px) rotate(${-angle}deg)`
-                        }}
-                      >
-                        <motion.div style={{ rotate: inverseRotation }} className="w-full h-full">
-                          <Link
-                            href={link.href}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className={`flex items-center justify-center w-full h-full rounded-full transition-all duration-300 ${
-                              isActive
-                                ? 'bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.8)] scale-110'
-                                : 'bg-white/90 dark:bg-slate-800 text-slate-800 dark:text-slate-200 shadow-md hover:scale-110 border border-white/50 dark:border-slate-600'
-                            }`}
-                          >
-                            <span className="text-[11px] font-black">{link.name}</span>
-                          </Link>
-                        </motion.div>
-                      </div>
-                    );
-                  })}
-                </motion.div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
+          }}>
+          {items}
+          <button aria-label="关闭转盘" onClick={() => modal.current?.close()}><X size={20}/></button>
+        </motion.nav> : <nav className={s.grid}>{items}</nav>}
+        <button className={s.mode} onClick={() => { rawRotation.set(0); setWheel(!wheel); }}>
+          {wheel ? <LayoutGrid size={16}/> : <Compass size={17}/>}
+          {wheel ? "切换为列表" : "切换为转盘"}
+        </button>
       </div>
-    </>
-  );
+    </dialog>
+  </div>;
 }

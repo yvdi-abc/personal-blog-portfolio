@@ -11,8 +11,8 @@ import s from "./room.module.css";
 const places = [
   { x:87, y:75, hint:"窗边有两只尖耳朵。" },
   { x:41, y:37, hint:"谁占了我的凳子？" },
-  { x:49, y:71, hint:"花瓶旁边好像有什么在动。" },
-  { x:13, y:44, hint:"纸箱又在打呼噜了。" },
+  { x:49, y:73, hint:"花瓶旁边好像有什么在动。" },
+  { x:14, y:43, hint:"纸箱又在打呼噜了。" },
 ];
 const moods = ["白天","傍晚","夜里"];
 const tea = ["茶还烫。吹一吹。","嘘，杯子底下有个小爪印。","三花：我只拿它洗过一次脚。"];
@@ -24,6 +24,7 @@ function lightNow(){
 export default function Room({title,date}:{title:string;date:string}) {
   const [mode,setMode] = useState(0);
   const [manual,setManual] = useState(false);
+  const [edge,setEdge] = useState({left:false,right:false});
   const [lit,setLit] = useState(false);
   const [rain,setRain] = useState(false);
   const [tips,setTips] = useState(false);
@@ -54,6 +55,11 @@ export default function Room({title,date}:{title:string;date:string}) {
     return ()=>clearInterval(timer);
   },[manual]);
 
+  function edges(el:HTMLDivElement){
+    const left=el.scrollLeft<2;
+    const right=el.scrollLeft+el.clientWidth>=el.scrollWidth-2;
+    setEdge(old=>old.left===left && old.right===right?old:{left,right});
+  }
   function pan(amount:number){
     const el=scroll.current;
     if(!el) return;
@@ -69,7 +75,7 @@ export default function Room({title,date}:{title:string;date:string}) {
     setHat(true);
     setCat(2);
     const el = scroll.current;
-    if (el) el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;
+    if (el) { el.scrollLeft=(el.scrollWidth-el.clientWidth)/2; edges(el); }
     try {
       localStorage.setItem("calico-hat","on");
       setMessage("戴好啦！回首页看看导航里的我。");
@@ -89,7 +95,7 @@ export default function Room({title,date}:{title:string;date:string}) {
       <button onClick={changeLight} aria-label="切换时段">{mode===2?<Moon size={17}/>:<Sun size={17}/>}{moods[mode]}</button>
       <button aria-pressed={tips} onClick={()=>setTips(!tips)}>{tips?<EyeOff size={17}/>:<Eye size={17}/>}提示</button>
     </header>
-    <div className={s.viewport} ref={scroll} tabIndex={0} aria-label="书桌全景">
+    <div className={s.viewport} ref={scroll} onScroll={e=>edges(e.currentTarget)} tabIndex={0} aria-label="书桌全景">
       <div className={s.art}>
         <Image className={s.paint} src="/images/lakeside.png" priority width={1536} height={1024} sizes="(max-width: 960px) 960px, 1200px" alt="湖边的书桌，窗前摊着日记，左边是收音机，右边是台灯和纸箱"/>
         <div className={s.window}>
@@ -128,9 +134,9 @@ export default function Room({title,date}:{title:string;date:string}) {
       </div>
     </div>
     <div className={s.note}>
-      <button aria-label="向左逛" onClick={()=>pan(-1)}><ChevronLeft/></button>
+      <button disabled={edge.left} aria-label="向左逛" onClick={()=>pan(-1)}><ChevronLeft/></button>
       <p aria-live="polite">{message}<small>左右滑动，逛逛书桌两边</small></p>
-      <button aria-label="向右逛" onClick={()=>pan(1)}><ChevronRight/></button>
+      <button disabled={edge.right} aria-label="向右逛" onClick={()=>pan(1)}><ChevronRight/></button>
     </div>
     <dialog ref={radio} className={s.tuner} aria-label="窗边电台" onClick={e=>{if(e.target===radio.current) radio.current.close();}}>
       <div>

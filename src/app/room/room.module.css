@@ -8,6 +8,7 @@ body:has(.room) :global(.site-widgets), body:has(.room) footer {display:none}
 .room[data-light="1"] {background:linear-gradient(#fcd4ac,#be8560)}
 .room[data-light="2"] {background:radial-gradient(ellipse at top,#293f54,#0e1c2d); color:#fff1d2;}
 .room button {cursor:pointer;}
+.note button:disabled {opacity:.25;cursor:default;}
 .head,.note {display:flex; align-items:center; gap:14px; width:min(96%,max(680px,calc((100dvh - 140px)*1.5)),1280px); padding:8px 4px;}
 .head a,.head button,.note button {display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; font-weight:600; font-size:14px;}
 .head h1 {font:700 22px var(--font-serif); margin:0 auto; transform:rotate(-2deg);}
@@ -71,6 +72,11 @@ body:has(.room) :global(.site-widgets), body:has(.room) footer {display:none}
   .head a {margin-right:auto;}
   .head h1 {display:none;}
 }
+@media(max-height:620px) and (max-width:716px){
+  .head {padding-block:2px;}
+  .art {min-width:600px;width:clamp(600px,112dvh,680px);}
+  .note {min-height:58px; padding-block:4px;}
+}
 @media(max-height:520px){.art {min-width:620px;} .room {justify-content:flex-start;}}
 @media(hover:hover){
   .art > :is(a,button):hover b {opacity:1;}
@@ -81,9 +87,12 @@ body:has(.room) :global(.site-widgets), body:has(.room) footer {display:none}
   .rain {animation:rain .55s linear infinite;}
   .sail {animation:sail 9s ease-in-out infinite alternate;}
   .cat {animation:peek .5s ease-out;}
+  .drawer span {animation:openDrawer .35s ease-out;transform-origin:top;}
   .cup i,.radio i {animation:steam 2s ease-in-out infinite;}
 }
 @keyframes rain {to{transform:translate(-7px,41px)}}
 @keyframes sail {to{transform:translateX(220%)}}
 @keyframes peek {from{opacity:0;transform:translateY(18px)}}
 @keyframes steam {from{opacity:0; transform:translateY(8px)}50%{opacity:1}to{opacity:0; transform:translateY(-14px)}}
+
+@keyframes openDrawer {from{transform:scaleY(.08)}}

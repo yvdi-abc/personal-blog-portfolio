@@ -141,7 +141,7 @@ export default function Navbar() {
             }
           }}>
           {items}
-          <button aria-label="关闭转盘" onClick={() => modal.current?.close()}><X size={20}/></button>
+          <motion.button style={{ rotate: inverseRotation }} aria-label="关闭转盘" onClick={() => modal.current?.close()}><X size={20}/></motion.button>
         </motion.nav> : <nav className={s.grid}>{items}</nav>}
         <button className={s.mode} onClick={() => { rawRotation.set(0); setWheel(!wheel); }}>
           {wheel ? <LayoutGrid size={16}/> : <Compass size={17}/>}

@@ -1,10 +1,10 @@
 .root {
-  --ink:#173e3e; --paper:#f5fcfa; --accent:#12605a; --on:#fff;
-  --line:#28585821; --wash:#deefea;
+  --ink:#183764; --paper:#f4f9ff; --accent:#244e89; --on:#fff;
+  --line:#28585821; --wash:#dfecff;
   color:var(--ink); font-family:var(--font-sans);
 }
 :global(.dark) .root {
-  --ink:#e1f4f3; --paper:#0f282e; --accent:#96e4d5; --on:#113433;
+  --ink:#e1f4f3; --paper:#122747; --accent:#abe1ff; --on:#12274b;
   --line:#ccfffd26; --wash:#203f45;
 }
 .root button { cursor:pointer; }
@@ -74,7 +74,7 @@ body:has(.sheet[open]) { overflow:hidden; }
 @keyframes rise { from { opacity:0; transform:translateY(14px); } }
 .visit { width:50px; height:46px; display:grid; place-items:center; flex-shrink:0; }
 .visit svg { width:48px; }
-.peek { position:absolute; width:36px; height:22px; top:-14px; overflow:hidden; pointer-events:none; }
+.peek { position:absolute; width:36px; height:26px; top:-14px; overflow:hidden; pointer-events:none; }
 .peek svg { width:36px; }
 .top strong { margin-right:0; }
 .top .visit { margin-right:auto; }

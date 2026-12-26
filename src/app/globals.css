@@ -35,17 +35,17 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background:
-    radial-gradient(circle at 15% 0%, rgba(20, 184, 166, 0.11), transparent 28rem),
+    radial-gradient(circle at 15% 0%, rgba(79, 132, 219, 0.11), transparent 28rem),
     radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.07), transparent 24rem),
-    #f4f8f7;
-  color: #173331;
+    #f4f8ff;
+  color: #193254;
 }
 
 .dark body {
   background:
-    radial-gradient(circle at 15% 0%, rgba(20, 184, 166, 0.12), transparent 30rem),
+    radial-gradient(circle at 15% 0%, rgba(79, 132, 219, 0.12), transparent 30rem),
     radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.08), transparent 26rem),
-    #081615;
+    #091429;
   color: #e7f4f1;
 }
 
@@ -323,3 +323,4 @@ body {
   .panorama .furina {top:auto;bottom:0;width:100%;height:clamp(187px,49vw,265px);object-position:70% 25%}
   .panorama::after {background:linear-gradient(var(--sky) calc(100% - clamp(187px,49vw,265px)),transparent calc(100% - clamp(155px,41vw,225px)))}
 }
+.panorama .wander,.dark .panorama .wander {background:#c7ebff;color:#183966}

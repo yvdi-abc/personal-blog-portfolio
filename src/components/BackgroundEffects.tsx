@@ -4,7 +4,7 @@ export default function BackgroundEffects() {
       {/* Subtle gradient sheen — very faint */}
       <div className="absolute inset-0 opacity-30 dark:opacity-10 transition-opacity duration-1000"
         style={{
-          background: "linear-gradient(-45deg, #14b8a6, #06b6d4, #0ea5e9, #10b981, #f59e0b)",
+          background: "linear-gradient(-45deg, #4055ad, #80d7ff, #5086ca, #647cde, #ebc689)",
           backgroundSize: "400% 400%",
           animation: "gradientMove 15s ease infinite",
         }}

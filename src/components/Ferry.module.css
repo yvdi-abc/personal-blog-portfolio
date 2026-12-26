@@ -1,13 +1,13 @@
 body:has(.lake[open], .print[open]) { overflow:hidden; }
 .lake {
-  --sky:#a5d9d6; --haze:#fff1ce; --water:#68aaa8; --mountain:#23615e;
+  --sky:#abd6fe; --haze:#fff1ce; --water:#649ad2; --mountain:#254d83;
   position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none;
   padding:0; border:0; overflow:hidden; color:#184649; cursor:pointer;
-  background:linear-gradient(var(--sky),var(--haze) 59%,var(--water) 82%,#286663);
+  background:linear-gradient(var(--sky),var(--haze) 59%,var(--water) 82%,#21487d);
 }
 :global(.dark) .lake {
-  --sky:#0b233c; --haze:#60959e; --water:#184754; --mountain:#0b333f;
-  color:#fff6db; background:linear-gradient(var(--sky),var(--haze) 59%,var(--water) 82%,#102733);
+  --sky:#0b233c; --haze:#778bcb; --water:#233d76; --mountain:#10264e;
+  color:#fff6db; background:linear-gradient(var(--sky),var(--haze) 59%,var(--water) 82%,#0b1e44);
 }
 .lake::backdrop { background:transparent; }
 .sign { position:absolute; top:12%; width:100%; text-align:center; }

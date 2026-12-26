@@ -23,7 +23,7 @@ body:has(.room) :global(.site-widgets), body:has(.room) footer {display:none}
 .room[data-light="1"] .art::before {background:#fc78452b; mix-blend-mode:multiply;}
 .window {position:absolute; left:28.5%; top:6%; width:45%; height:39%; z-index:2; overflow:hidden; pointer-events:none;
  clip-path:polygon(10% 0,94% 0,100% 57%,97% 100%,0 100%,0 55%);}
-.orb {position:absolute; top:30%; right:47%; width:9%; aspect-ratio:1; border-radius:50%; background:#ffedbc; box-shadow:0 0 32px 8px #ffde83aa;}
+.orb {position:absolute; top:30%; right:67%; width:9%; aspect-ratio:1; border-radius:50%; background:#ffedbc; box-shadow:0 0 32px 8px #ffde83aa;}
 .room[data-light="1"] .orb {top:42%; background:#ffbf67;}
 .rain {position:absolute; inset:-50%; background:repeating-linear-gradient(100deg,transparent 0 14px,#eefaff91 15px,transparent 16px 33px); mask-image:repeating-linear-gradient(0deg,#000 0 9px,transparent 14px 41px); opacity:.7;}
 .sail {position:absolute; bottom:12%; left:57%; width:9%;}

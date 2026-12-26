@@ -1,8 +1,8 @@
 body:has(.book[open]) { overflow:hidden; }
 .book {
   position:fixed; inset:0; margin:auto; max-width:none; width:min(94vw,482px); max-height:92dvh;
-  border-radius:8px 20px 20px 8px; border:0; padding:0; color:#46372d; background:#fcf4dc;
-  box-shadow:inset 8px 0 #ae5142,inset 12px 0 #e5ca99,0 6px #d2b98b,0 22px 80px #001b265e;
+  border-radius:8px 20px 20px 8px; border:0; padding:0; color:#193965; background:#fffaec;
+  box-shadow:inset 8px 0 #2d5697,inset 12px 0 #d7ae65,0 6px #d2b98b,0 22px 80px #001b265e;
   overscroll-behavior:contain;
 }
 .book::backdrop { background:#061e2ba1; backdrop-filter:blur(8px); }

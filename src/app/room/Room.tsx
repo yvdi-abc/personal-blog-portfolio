@@ -12,8 +12,8 @@ import s from "./room.module.css";
 
 const places = [
   { x:87, y:75, hint:"窗边有两只尖耳朵。" },
-  { x:58, y:34, hint:"谁占了我的凳子？" },
-  { x:49, y:73, hint:"花瓶旁边好像有什么在动。" },
+  { x:59, y:35, hint:"谁占了我的凳子？" },
+  { x:49, y:71.5, hint:"花瓶旁边好像有什么在动。" },
   { x:14, y:43, hint:"纸箱又在打呼噜了。" },
 ];
 const seasons=["春","夏","秋","冬"];
@@ -130,7 +130,7 @@ export default function Room({title,date}:{title:string;date:string}) {
       <button aria-label="切换季节" onClick={()=>{
         const next=(season+1)%4;
         setSeason(next);
-        setMessage(["第一朵花落在了茶里。","萤火虫来了。关灯看看？","芙芙猫又在隔着玻璃扑叶子。","初雪！窗台上有一排梅花印。"][next]);
+        setMessage(["第一朵花落在了茶里。","萤火虫来了。关灯看看？","芙芙猫又在隔着玻璃扑叶子。","下雪了。谁把窗户画成了糖霜？"][next]);
       }}>{seasons[season]}天</button>
       <button onClick={changeLight} aria-label="切换时段">{mode===2?<Moon size={17}/>:<Sun size={17}/>}{moods[mode]}</button>
       <button aria-pressed={tips} onClick={()=>setTips(!tips)}>{tips?<EyeOff size={17}/>:<Eye size={17}/>}提示</button>

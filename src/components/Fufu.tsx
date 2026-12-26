@@ -38,10 +38,10 @@ export function CatHead({sleepy=false,topHat=true}:{sleepy?:boolean;topHat?:bool
 
 export function Supper(){
   return <g transform="translate(48 -19) scale(.143)" strokeWidth="14" strokeLinejoin="round" strokeLinecap="round" stroke="#243968" fill="#fbfdff">
-    <path className={s.sway} d="M550 972Q653 947 706 824Q805 682 806 834Q730 1023 597 1025Z" fill="#c8e4ff"/>
-    <path d="M302 713L509 705Q594 731 629 994H291L304 907Q166 841 205 752L249 726L305 771Z"/>
+    <path className={s.sway} d="M523 927Q661 957 706 824Q805 682 806 834Q719 993 555 953Z" fill="#c8e4ff"/>
+    <path d="M302 713L509 705Q594 731 613 924Q565 974 476 943Q301 982 304 907Q166 841 205 752L249 726L305 771Z"/>
     <path fill="#334882" d="M363 736L496 718L546 858L470 882L420 863L380 895L332 875L367 825L321 813Z"/>
-    <path d="M533 915Q442 880 422 798Q567 721 581 794" fill="#e0eeff"/>
+    <path d="M533 900Q442 880 422 798Q567 721 581 794" fill="#e0eeff"/>
     <ellipse cx="432" cy="776" rx="124" ry="31"/>
     <g stroke="#824631" strokeWidth="11">
       <path d="M331 761Q370 681 470 720Q521 713 535 779Q344 809 331 761" fill="#fcd39b"/>

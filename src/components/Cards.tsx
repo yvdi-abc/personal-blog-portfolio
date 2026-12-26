@@ -1,4 +1,5 @@
 "use client";
+import House from "@/components/House";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -115,7 +116,7 @@ export function SectionTitle({ label, title, desc }: { label: string; title: str
       transition={{ type: "spring", damping: 20, stiffness: 100 }}
       className="mb-8"
     >
-      <span className="text-xs font-bold tracking-widest text-teal-600 dark:text-teal-400 uppercase">{label}</span>
+      <span className="sr-only">{label}</span><House/>
       <h2 className="text-2xl md:text-3xl font-black text-slate-800 dark:text-white mt-1">{title}</h2>
       {desc && <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-xl">{desc}</p>}
     </motion.div>

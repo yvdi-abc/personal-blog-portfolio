@@ -136,7 +136,7 @@ body:has(.room) :global(.site-widgets), body:has(.room) footer {display:none}
   .head h1 {display:block;font-size:15px;letter-spacing:0}
   .head h1::before,.head h1::after {display:none}
 }
-@media(max-width:365px){.head button svg {display:none}.head {gap:2px}}
+@media(max-width:390px){.head button:not([aria-haspopup]) svg {display:none}.head h1 {font-size:13px}.head {gap:2px}}
 @media(prefers-reduced-motion:no-preference){
   .weather i {animation:drift linear infinite}
   .pot svg {animation:sprout .55s ease-out;transform-origin:bottom}

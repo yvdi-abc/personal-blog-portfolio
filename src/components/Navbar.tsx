@@ -1,19 +1,20 @@
 "use client";
 
+import House from "@/components/House";
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
-import { siteConfig } from "@/siteConfig";
+
 import { useTheme } from './ThemeProvider';
-import { Sun, Moon, House, BookOpen, Layers, Images, Music, Feather, History, Users, User, Mail, Menu, X, Compass, LayoutGrid } from 'lucide-react';
+import { Sun, Moon, House as HouseIcon, BookOpen, Layers, Images, Music, Feather, History, Users, User, Mail, Menu, X, Compass, LayoutGrid } from 'lucide-react';
 
 import s from "./Navbar.module.css";
 import CatJournal from "./CatJournal";
 import { Kitten } from "./Kitten";
 
 const links = [
-  { name: "首页", href: "/", icon: House },
+  { name: "首页", href: "/", icon: HouseIcon },
   { name: "博客", href: "/blog", icon: BookOpen },
   { name: "项目", href: "/projects", icon: Layers },
   { name: "照片墙", href: "/photowall", icon: Images },
@@ -118,7 +119,7 @@ export default function Navbar() {
   return <div className={s.root}>
     <CatJournal links={links} path={pathname} open={journal} close={() => setJournal(false)} hat={hat} setHat={setHat}/>
     <header className={s.bar} data-hidden={!showNav}>
-      <Link href="/" className={s.brand}>{siteConfig.author.name}<span>の</span>博客</Link>
+      <House variant="nav"/>
       {cat}
       <nav aria-label="主导航">
         {links.map(({ href, name }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}>
@@ -155,6 +156,7 @@ export default function Navbar() {
           {items}
           <motion.button style={{ rotate: inverseRotation }} aria-label="关闭转盘" onClick={() => modal.current?.close()}><X size={20}/></motion.button>
         </motion.nav> : <nav className={s.grid}>{items}</nav>}
+        <div onClick={()=>modal.current?.close()}><House variant="menu"/></div>
         <button className={s.mode} onClick={() => { rawRotation.set(0); setWheel(!wheel); }}>
           {wheel ? <LayoutGrid size={16}/> : <Compass size={17}/>}
           {wheel ? "切换为列表" : "切换为转盘"}

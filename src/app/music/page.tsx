@@ -1,4 +1,5 @@
 "use client";
+import House from "@/components/House";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMusic } from "@/components/MusicProvider";
@@ -103,10 +104,11 @@ export default function MusicPage() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 pt-32 md:pt-36 pb-10">
         {/* 标题 */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-black bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent mb-2">
+          <House/>
+          <h1 className="text-5xl font-black bg-gradient-to-r from-sky-200 via-amber-100 to-sky-200 bg-clip-text text-transparent mb-2">
             云端乐律
           </h1>
-          <p className="text-slate-400 text-sm tracking-wider">在代码的缝隙中寻找灵魂的共鸣</p>
+          <p className="text-slate-400 text-sm tracking-wider">门轻一点关。芙芙猫睡在琴盖上。</p>
         </div>
 
         {/* 双栏布局 */}

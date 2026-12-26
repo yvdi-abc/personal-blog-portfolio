@@ -1,5 +1,6 @@
 "use client";
 
+import House from "@/components/House";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Friend } from '@/lib/content-repository';
@@ -107,7 +108,8 @@ export default function FriendsBoard({ friends }: { friends: Friend[] }) {
 
       {/* 标题 */}
       <div className="mb-8 md:mb-12 text-center md:text-left w-full px-2 md:px-0">
-        <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-widest drop-shadow-sm uppercase">
+        <House/>
+          <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-widest drop-shadow-sm uppercase">
           云端引力
         </h1>
         <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif">

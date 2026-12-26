@@ -1,6 +1,7 @@
 "use client";
 
 
+import House from "@/components/House";
 import Life from "./Life";
 import Image from "next/image";
 import Link from "next/link";
@@ -126,7 +127,7 @@ export default function Room({title,date}:{title:string;date:string}) {
   return <main className={s.room} inert={!ready} data-season={season} data-light={mode} data-tips={tips}>
     <header className={s.head}>
       <Link aria-label="回首页" href="/"><ArrowLeft size={17}/><span>回首页</span></Link>
-      <h1>芙芙猫的家</h1>
+      <h1>芙芙猫的家</h1><House variant="room"/>
       <button aria-label="切换季节" onClick={()=>{
         const next=(season+1)%4;
         setSeason(next);

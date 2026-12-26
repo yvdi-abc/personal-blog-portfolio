@@ -324,3 +324,13 @@ body {
   .panorama::after {background:linear-gradient(var(--sky) calc(100% - clamp(187px,49vw,265px)),transparent calc(100% - clamp(155px,41vw,225px)))}
 }
 .panorama .wander,.dark .panorama .wander {background:#c7ebff;color:#183966}
+
+@media(prefers-reduced-motion:no-preference){
+  .stage-wings {position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;animation:clear-stage .56s forwards}
+  .stage-wings::before,.stage-wings::after {content:"";position:absolute;inset:0 62% 0 0;background:repeating-linear-gradient(90deg,#142952,#23457e 5vw,#102a59 9vw);border-right:3px solid #ebc378;animation:draw-wing .52s cubic-bezier(.32,.75,.36,1) forwards}
+  .stage-wings::after {inset:0 0 0 62%;scale:-1 1;animation-name:draw-right}
+}
+@keyframes clear-stage {0%{opacity:.9}100%{opacity:0;visibility:hidden}}
+@keyframes draw-wing {to{transform:translateX(-103%)}}
+@keyframes draw-right {to{transform:translateX(-103%)}}
+

@@ -1,3 +1,4 @@
+import {HousePlan} from "@/components/House";
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <EffectsProvider>
               <MusicProvider>
                 <SplashScreen />
+                <HousePlan/>
                 <div className="site-widgets contents">
                   <ConditionalEffects />
                   <GlobalToolbox />

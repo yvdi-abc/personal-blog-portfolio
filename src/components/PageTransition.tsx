@@ -10,6 +10,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
     initial={reduce ? false : { opacity: 0.55, y: 5 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: reduce ? 0 : .28, ease: [.2,.8,.2,1] }}>
+    {!pathname.startsWith("/admin") && <div className="stage-wings" aria-hidden="true"/>}
     {children}
   </motion.div>;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import House from "@/components/House";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -119,6 +120,7 @@ export default function PhotoWallClient({ albums }: { albums: Album[] }) {
     <section key={current?.id ?? "index"} className={s.scene}>
       <header className={s.heading}>
         <div>
+          <House/>
           <h1>{current?.title || "光影画廊"}</h1>
           <p>{current ? `${current.description} · ${current.photos.length} 张照片` : `${albums.length} 本相册 · ${total} 张照片`}</p>
         </div>

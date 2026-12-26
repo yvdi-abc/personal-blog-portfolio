@@ -35,8 +35,8 @@ export default function SplashScreen() {
   return <dialog ref={ref} aria-label="小窝渡口" className={s.lake} onClick={enter}
     onCancel={e => { e.preventDefault(); enter(); }} data-leaving={leaving}>
     <div className={s.sign}>
-      <h1>{siteConfig.title}</h1>
-      <p>{siteConfig.bio}</p>
+      <h1>芙宁娜的家</h1>
+      <p>{siteConfig.title} · 芙芙猫来接你了</p>
     </div>
     <div className={s.sun}/>
     <svg aria-hidden="true" className={s.flock} viewBox="0 0 120 60" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">

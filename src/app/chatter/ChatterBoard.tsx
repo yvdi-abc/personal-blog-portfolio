@@ -1,5 +1,6 @@
 "use client";
 
+import House from "@/components/House";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, CalendarDays, Search } from "lucide-react";
@@ -28,7 +29,7 @@ export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {
   return <main className={s.journal}>
     <header>
       <div>
-        <small>YVDI / JOURNAL</small>
+        <House/>
         <h1>碎语时光</h1>
       </div>
       <Link href="/timeline#memories"><CalendarDays size={17}/>记忆时间轴</Link>

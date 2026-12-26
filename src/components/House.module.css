@@ -1,0 +1,43 @@
+.home,.nav,.sign,.room,.menu {
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:700 16px var(--font-serif);
+  color:inherit;min-height:40px;white-space:nowrap;letter-spacing:.05em
+}
+.home {color:#ffdfa1;font-size:18px;min-height:32px}
+.nav {font-size:18px}
+.menu {display:flex;margin:12px auto 0}
+.room {justify-content:center}
+.sign {color:#224e83;margin:0 0 12px;gap:10px}
+:global(.dark) .sign,:global(body:has(.glass-dark)) .sign {color:#ffe0a0}
+.vignette {display:inline-block;width:66px;overflow:hidden;box-shadow:0 2px 0 #173868;border:2px solid #e9c07a;border-radius:32px 32px 4px 4px}
+.plan {width:min(94vw,540px);max-width:none;max-height:94dvh;margin:auto;color:#fff0c4;background:radial-gradient(ellipse at top,#28569a,#0c1e44);border:1px solid #f3cf84;border-radius:22px;overscroll-behavior:contain;box-shadow:0 20px 100px #05162a77}
+.plan::backdrop {background:#04142bc9;backdrop-filter:blur(7px)}
+body:has(.plan[open]){overflow:hidden}
+.plan>div {position:relative;padding:20px clamp(10px,4vw,26px) 24px;text-align:center}
+.plan button {position:absolute;top:9px;right:8px;cursor:pointer;padding:13px}
+.plan h2 {font:700 24px var(--font-serif);letter-spacing:.12em}
+.plan p {font:14px var(--font-sans);color:#d1e5ff;margin:6px 0 10px}
+.roof {clip-path:polygon(0 100%,9% 20%,32% 20%,32% 0,36% 0,36% 20%,42% 20%,50% 0,58% 20%,91% 20%,100% 100%);background:repeating-linear-gradient(90deg,#365c97,#294377 13px);font-size:24px;line-height:36px;border-bottom:3px solid #ddb774}
+.plan nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#25365a;border:3px solid #f1cb83}
+.plan a {display:block;position:relative;background:#f8ebd0;color:#1d335b;padding-bottom:5px;font-size:15px}
+.plan a>svg {width:100%;margin-bottom:4px;max-height:10dvh}
+.plan a span {position:absolute;left:28%;top:0;width:44%;max-height:10dvh;display:flex;justify-content:center}
+.plan a span svg {max-height:10dvh}
+.plan small {display:block;font:12px var(--font-sans)}
+.plan a[aria-current] {background:#ffcd70}
+.plan a:focus-visible {outline:3px solid white;outline-offset:-3px}
+.stairs {display:grid;place-items:center;font-size:26px;background:repeating-linear-gradient(150deg,#265082,#275183 10px,#3d6396 11px,#3d6396 20px)}
+@media(min-width:768px) and (max-width:960px){.nav {font-size:14px;gap:3px;letter-spacing:0}}
+@media(max-width:365px){.room:global(button) svg {display:block}.sign {font-size:14px;gap:6px}.vignette {width:48px}}
+@media(prefers-reduced-motion:no-preference){
+  .plan[open] {animation:unfold .38s ease-out}
+  .plan a,.sign svg,.nav svg,.home svg,.room svg {transition:transform .24s,filter .24s}
+  .plan a:is(:hover,:focus-visible) {transform:translateY(-3px);filter:brightness(1.12)}
+  .plan[open] a>svg {animation:lights .54s ease-out backwards}
+  .plan a:nth-child(3n+1)>svg {animation-delay:.12s}
+  .plan a:nth-child(3n+2)>svg {animation-delay:.23s}
+  :is(.sign,.home,.nav,.room):hover>svg {transform:rotate(-32deg)}
+  .vignette svg {animation:lights .8s ease-out}
+}
+@keyframes unfold {from{opacity:0;transform:translateY(14px) scale(.95)}}
+@keyframes lights {from{filter:brightness(.38) saturate(.4)}}
+

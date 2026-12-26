@@ -1,4 +1,5 @@
 'use client';
+import House from "@/components/House";
 import { motion } from "framer-motion";
 import { BlogCard, SectionTitle } from "@/components/Cards";
 import { useMemo, useState } from "react";
@@ -45,7 +46,8 @@ export default function BlogIndex({ allPosts }: { allPosts: Post[] }) {
   return (
     <div className="min-h-screen w-[90%] max-w-6xl mx-auto mt-24 md:mt-28 px-4 relative z-10 pb-32">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
-        <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-3">
+        <House/>
+          <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-3">
           技术博客
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-lg mb-8">

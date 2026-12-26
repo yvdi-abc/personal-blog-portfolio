@@ -1,17 +1,10 @@
 "use client";
+import Letter from "@/components/Letter";
 import { motion } from "framer-motion";
 import { SectionTitle } from "@/components/Cards";
 import { siteConfig } from "@/siteConfig";
 
 export default function Contact() {
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const btn = e.currentTarget.querySelector("button")!;
-    btn.textContent = "✓ 已发送";
-    btn.setAttribute("disabled", "true");
-    setTimeout(() => { btn.textContent = "发送消息 →"; btn.removeAttribute("disabled"); }, 2500);
-  };
-
   const contactItems = [
     {
       icon: "✉️",
@@ -51,18 +44,7 @@ export default function Contact() {
             </motion.a>
           ))}
         </div>
-        <motion.form onSubmit={handleSubmit}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.1, duration: 0.2 }}
-          className="glass rounded-2xl p-6 space-y-4">
-          <div><input type="text" placeholder="你的名字" required className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-700/50 border border-white/30 dark:border-white/5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50" /></div>
-          <div><input type="email" placeholder="your@email.com" required className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-700/50 border border-white/30 dark:border-white/5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50" /></div>
-          <div><textarea rows={4} placeholder="想说的话..." required className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-700/50 border border-white/30 dark:border-white/5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50 resize-none" /></div>
-          <button type="submit" className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold text-sm hover:from-teal-600 hover:to-cyan-600 transition-all shadow-lg shadow-teal-500/25 active:scale-95">
-            发送消息 →
-          </button>
-        </motion.form>
+        <div className="glass rounded-2xl p-6"><Letter contact /></div>
       </div>
     </motion.div>
   );

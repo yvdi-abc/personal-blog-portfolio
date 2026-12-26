@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { DoorOpen } from "lucide-react";
 import Landscape from "@/components/Landscape";
@@ -36,13 +37,14 @@ export default async function Home() {
       <div className="w-full max-w-6xl mx-auto mt-4 md:mt-24 px-4 sm:px-6 md:px-20 min-[1240px]:px-10 relative z-10">
         <section className="panorama mb-6">
           <Landscape />
+          <Image className="furina" src="/images/bg-funingna-1.png" width={1440} height={810} sizes="(max-width: 768px) 100vw, 720px" priority alt="芙宁娜"/>
           <Fishing albums={albums} />
           <div className="relative z-10">
             <div className="home-kicker">今天也在摸鱼…</div>
             <h1 className="home-title">Yvdi の小窝</h1>
             <p className="home-subtitle">文章、照片、音乐和正在发生的想法，都从这里出发。</p>
             <div className="home-doors">
-              <Link href="/room" className="room-door"><DoorOpen size={18}/>进小屋</Link>
+              <Link href="/room" className="room-door"><DoorOpen size={18}/>芙芙的小屋</Link>
               <Wander routes={[
               ...allPosts.map(post => `/blog/${post.slug}`),
               ...chatters.map(item => `/chatter/${item.slug}`),

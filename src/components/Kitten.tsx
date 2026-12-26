@@ -2,8 +2,10 @@ import { CatHead } from "./BoatCat";
 
 export function Kitten({path, hat, sleepy=false}:{path:string;hat:boolean;sleepy?:boolean}) {
   return <svg viewBox="42 -10 141 123" aria-hidden="true" fill="none" stroke="#392f30" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M78 103q33-45 71 0" fill="#f56c52"/>
-    <CatHead sleepy={sleepy}/>
+    <path d="M78 103q33-45 71 0" fill="#2865a1"/>
+    <CatHead sleepy={sleepy} topHat={!hat&&!path.startsWith("/projects")}/>
+    <path d="M96 86L114 93L130 86V104L114 98L96 104Z" fill="#4c87db"/>
+    <circle cx="114" cy="95" r="5" fill="#ffde86"/>
     {path.startsWith("/blog") && <g strokeWidth="4"><circle cx="92" cy="57" r="14"/><circle cx="135" cy="57" r="14"/><path d="M106 56h15"/></g>}
     {path.startsWith("/music") && <g strokeWidth="6"><path d="M61 54C50-11 173-10 161 54"/><rect x="53" y="46" width="16" height="28" rx="7" fill="#86cec3"/><rect x="155" y="46" width="16" height="28" rx="7" fill="#86cec3"/></g>}
     {path.startsWith("/projects") && !hat && <g fill="#f4ba45"><path d="M73 32a39 35 0 0 1 78 0Z"/><path d="M68 31h88v7H68zM106 26V1h12v25"/></g>}

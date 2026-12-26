@@ -40,7 +40,7 @@ body:has(.lake[open], .print[open]) { overflow:hidden; }
 .legend a { font:600 21px var(--font-serif); }
 .legend button { background:#154e49; color:#fff8e9; padding:11px 16px; border-radius:24px; cursor:pointer; white-space:nowrap; }
 @media(max-width:767px){
-  .angler { bottom:1%; width:154px; right:29%; }
+  .angler { bottom:1%; width:145px; right:50%; }
   .angler span { top:2%; font-size:13px; }
   .again { bottom:2px; right:8px; }
 }

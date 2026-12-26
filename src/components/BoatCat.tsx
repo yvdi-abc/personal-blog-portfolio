@@ -13,9 +13,9 @@ export default function BoatCat() {
         <path d="M39 88l5-1m4 13 4-4" strokeWidth="6"/>
       </g>
       <path d="M66 119Q64 71 110 71Q149 72 156 119Z" fill="#fff5df"/>
-      <path d="M93 82Q67 79 57 68L60 81 49 86Q68 96 96 90" fill="#ea6249"/>
+      <path d="M93 82Q67 79 57 68L60 81 49 86Q68 96 96 90" fill="#294784"/>
       <path d="M82 84Q104 103 142 86" stroke="#392f30" strokeWidth="13" fill="none"/>
-      <path d="M82 84Q104 103 142 86" stroke="#ed6349" strokeWidth="8" fill="none"/>
+      <path d="M82 84Q104 103 142 86" stroke="#528edb" strokeWidth="8" fill="none"/>
       <circle cx="117" cy="97" r="7" fill="#f9bc45"/><path d="M117 98v4"/>
       <CatHead />
       <path d="M136 115Q208 28 230 66" stroke="#fff1c5" strokeWidth="5" fill="none"/>
@@ -32,14 +32,23 @@ export default function BoatCat() {
   </svg>;
 }
 
-export function CatHead({ sleepy = false }: { sleepy?: boolean }) {
+export function CatHead({ sleepy = false, topHat=true }: { sleepy?: boolean; topHat?:boolean }) {
   return <g className={s.head}>
         <path fill="#fff8e8" d="M67 51Q61 6 72 11L96 27Q111 23 127 27L151 10Q160 9 156 50C181 108 40 109 67 51Z"/>
         <path fill="#efa35c" stroke="none" d="M69 50Q64 8 73 13L96 29L105 27Q101 54 67 57Z"/>
         <path fill="#504348" stroke="none" d="M122 28L127 29L151 12Q158 10 154 52Q128 55 122 28"/>
         <path stroke="none" fill="#f59c8c" d="M73 36l-1-16 13 12zm66-6 12-11-2 17z"/>
         <path d="M78 66h9m51 0h9" stroke="#f79e86" strokeWidth="6"/>
-        {sleepy ? <path d="M85 57q7 7 14 0m29 0q7 7 14 0" fill="none"/> : <g className={s.eyes} fill="#392f30"><ellipse cx="92" cy="57" rx="3" ry="5"/><ellipse cx="135" cy="57" rx="3" ry="5"/></g>}
+        {topHat&&<g transform="rotate(-12 110 26)" stroke="#192e52" strokeWidth="2">
+          <path fill="#263e78" d="M94 4H126L123 26H97Z"/>
+          <path fill="#65c6ec" d="M96 17H124V25H96Z"/>
+          <ellipse cx="110" cy="26" rx="23" ry="4" fill="#233459" stroke="#f6db91"/>
+          <path d="M122 10L126 17L132 19L126 22L122 30L119 22L112 19L119 17Z" fill="#ffe198"/>
+        </g>}
+        {sleepy ? <path d="M85 57q7 7 14 0m29 0q7 7 14 0" fill="none"/> : <g className={s.eyes} stroke="#172957" strokeWidth="2">
+          <ellipse cx="92" cy="56" rx="6" ry="8" fill="#5cc6ef"/><ellipse cx="135" cy="56" rx="6" ry="8" fill="#36559c"/>
+          <path d="M90 53h1m42 0h1" stroke="white" strokeWidth="4"/>
+        </g>}
         <path d="M111 62h5l-2 2zM114 64q-4 8-10 2m10-2q4 8 10 2M72 61l-15-4m16 11-15 3m94-10 15-4m-15 11 14 3" fill="none" strokeWidth="2.4"/>
       </g>;
 }

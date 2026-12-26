@@ -304,3 +304,22 @@ body {
   .home-doors { gap:8px; }
   .home-doors .wander,.room-door { padding-inline:11px; }
 }
+
+.panorama,.dark .panorama {--sky:#152d60;color:#fff4da;box-shadow:0 0 0 1px #d3b46c}
+.panorama .home-kicker {color:#99e3ff}
+.panorama .furina {position:absolute;right:0;top:0;width:67%;height:100%;object-fit:cover;object-position:65% 25%;pointer-events:none}
+.panorama .room-door,.letter button {background:#204e8a;color:#fff1ca;border:1px solid #dfbf7e;box-shadow:0 3px #102a57}
+.letter {color:#173764;background:#fffbed;border-radius:10px;padding:10px 0}
+.letter fieldset {min-width:0}
+.letter input,.letter textarea {display:block;width:100%;font-size:16px;padding:10px 6px;border-bottom:1px solid #a6bbce;resize:vertical}
+.letter input[hidden]{display:none}
+.letter small {display:block;margin:12px 0}
+.letter a {text-decoration:underline}
+.letter button {width:100%;border-radius:9px;padding:10px}
+.letter p:not(:empty){margin-top:12px}
+.glass .letter {padding:16px}
+@media(max-width:767px){
+  .panorama {padding-bottom:clamp(187px,49vw,265px)}
+  .panorama .furina {top:auto;bottom:0;width:100%;height:clamp(187px,49vw,265px);object-position:70% 25%}
+  .panorama::after {background:linear-gradient(var(--sky) calc(100% - clamp(187px,49vw,265px)),transparent calc(100% - clamp(155px,41vw,225px)))}
+}

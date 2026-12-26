@@ -1,5 +1,7 @@
 "use client";
 
+import Furina from "./Furina";
+import Life from "./Life";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -14,6 +16,15 @@ const places = [
   { x:49, y:73, hint:"花瓶旁边好像有什么在动。" },
   { x:14, y:43, hint:"纸箱又在打呼噜了。" },
 ];
+const seasons=["春","夏","秋","冬"];
+function routine(){
+  const h=new Date().getHours();
+  if(h<6||h>=21)return 0;
+  if(h<11)return 1;
+  if(h<16)return 2;
+  return 3;
+}
+const whereabouts=["纸箱里传来很轻的呼噜声。","芙芙猫趴在窗台数水鸟。","凳子被三花征用作午睡了。","三花在收音机旁等晚饭。"];
 const moods = ["白天","傍晚","夜里"];
 const tea = ["茶还烫。吹一吹。","嘘，杯子底下有个小爪印。","三花：我只拿它洗过一次脚。"];
 function lightNow(){
@@ -22,6 +33,25 @@ function lightNow(){
 }
 
 export default function Room({title,date}:{title:string;date:string}) {
+  const [season,setSeason]=useState(0);
+  const [sleeping,setSleeping]=useState(false);
+  const found=useRef(0);
+  useEffect(()=>{
+    setSeason(Math.floor(((new Date().getMonth()+10)%12)/3));
+    let last=-1;
+    function check(){
+      const next=routine();
+      if(last===next)return;
+      last=next;
+      if(found.current%4)return;
+      setCat(next);
+      setSleeping(next===0||next===2);
+      setMessage(whereabouts[next]);
+    }
+    check();
+    const timer=setInterval(check,60000);
+    return ()=>clearInterval(timer);
+  },[]);
   const [mode,setMode] = useState(0);
   const [manual,setManual] = useState(false);
   const [edge,setEdge] = useState({left:false,right:false});
@@ -33,7 +63,7 @@ export default function Room({title,date}:{title:string;date:string}) {
   const [drawer,setDrawer] = useState(false);
   const [hat,setHat] = useState(false);
   const [cups,setCups] = useState(0);
-  const [message,setMessage] = useState("三花躲起来了。纸箱里有动静……");
+  const [message,setMessage] = useState("芙芙猫躲起来了。纸箱里有动静……");
   const scroll = useRef<HTMLDivElement>(null);
   const radio = useRef<HTMLDialogElement>(null);
   const {currentSong,isPlaying,isLoading,togglePlay,prevSong,nextSong,retryPlaylist} = useMusic();
@@ -66,8 +96,10 @@ export default function Room({title,date}:{title:string;date:string}) {
     el.scrollBy({left:amount*el.clientWidth*.76,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
   }
   function findCat(){
-    if (cat===3) setDrawer(true);
-    setMessage(cat===3?"抓到啦！左边抽屉里有东西。":places[cat].hint);
+    setSleeping(false);
+    const done=++found.current%4===0;
+    if (done) setDrawer(true);
+    setMessage(done?"抓到啦！左边抽屉里有东西。":places[cat].hint);
     setCat((cat+1)%places.length);
   }
   function takeFish(){
@@ -88,23 +120,34 @@ export default function Room({title,date}:{title:string;date:string}) {
     setMessage(["太阳晒到屁股啦。","晚霞像橘子汽水。","天黑了，试试桌上的红灯。"][next]);
   }
   const spot=places[cat];
-  return <main className={s.room} data-light={mode} data-tips={tips}>
+  return <main className={s.room} data-season={season} data-light={mode} data-tips={tips}>
     <header className={s.head}>
-      <Link href="/"><ArrowLeft size={17}/> 回首页</Link>
-      <h1>三花在家吗？</h1>
+      <Link aria-label="回首页" href="/"><ArrowLeft size={17}/><span>回首页</span></Link>
+      <h1>芙宁娜的下午茶</h1>
+      <button aria-label="切换季节" onClick={()=>{
+        const next=(season+1)%4;
+        setSeason(next);
+        setMessage(["第一朵花落在了茶里。","萤火虫来了。关灯看看？","三花又在隔着玻璃扑叶子。","初雪！窗台上有一排梅花印。"][next]);
+      }}>{seasons[season]}天</button>
       <button onClick={changeLight} aria-label="切换时段">{mode===2?<Moon size={17}/>:<Sun size={17}/>}{moods[mode]}</button>
       <button aria-pressed={tips} onClick={()=>setTips(!tips)}>{tips?<EyeOff size={17}/>:<Eye size={17}/>}提示</button>
     </header>
     <div className={s.viewport} ref={scroll} onScroll={e=>edges(e.currentTarget)} tabIndex={0} aria-label="书桌全景">
       <div className={s.art}>
         <Image className={s.paint} src="/images/lakeside.png" priority width={1536} height={1024} sizes="(max-width: 960px) 960px, 1200px" alt="湖边的书桌，窗前摊着日记，左边是收音机，右边是台灯和纸箱"/>
+        <div className={s.drape}/>
         <div className={s.window}>
+          <div key={season} className={s.weather} aria-hidden="true">
+            {Array.from({length:24},(_,i)=><i key={i} style={{left:(i*37)%98+"%",top:(i*29)%94+"%",animationDelay:-i*.71+"s",animationDuration:5+i%6+"s"}}/>)}
+          </div>
           {mode!==0 && <i className={s.orb}/>}
           {rain && <div className={s.rain}/>}
           {boat && <svg className={s.sail} viewBox="0 0 60 36" aria-hidden="true"><path d="M1 20L30 3 58 20 44 32H13Z" fill="#fff2bb" stroke="#814839"/><path d="M1 20L44 32 58 20 13 32Z" fill="#fff" stroke="#814839"/></svg>}
         </div>
         {lit && <div className={s.glow}/>}
-        <Link className={s.photo} href="/photowall" aria-label="相框：照片墙"><b>照片墙</b></Link>
+        <Furina say={setMessage}/>
+        <Life say={setMessage} season={season}/>
+        <Link className={s.photo} href="/photowall" aria-label="相框：照片墙"><Image className={s.portrait} src="/images/bg-funingna-1.png" width={240} height={180} alt="芙宁娜"/><b>照片墙</b></Link>
         <Link className={s.shelf} href="/blog" aria-label="书架：博客"><b>博客</b></Link>
         <Link className={s.diary} href="/chatter" aria-label="日记：碎语">
           <span>{date}<br/>{title.slice(0,12)}</span><b>翻日记</b>
@@ -129,7 +172,7 @@ export default function Room({title,date}:{title:string;date:string}) {
           <b>小抽屉</b>
         </button>
         <button className={s.cat} style={{left:spot.x+"%",top:spot.y+"%"}} key={cat} onClick={findCat} aria-label="找到三花">
-          <Kitten path="/" hat={hat} sleepy={cat===2}/><b>三花</b>
+          <Kitten path="/" hat={hat} sleepy={sleeping}/><b>芙芙猫</b>
         </button>
       </div>
     </div>

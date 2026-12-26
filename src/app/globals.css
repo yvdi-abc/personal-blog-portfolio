@@ -333,4 +333,3 @@ body {
 @keyframes clear-stage {0%{opacity:.9}100%{opacity:0;visibility:hidden}}
 @keyframes draw-wing {to{transform:translateX(-103%)}}
 @keyframes draw-right {to{transform:translateX(-103%)}}
-

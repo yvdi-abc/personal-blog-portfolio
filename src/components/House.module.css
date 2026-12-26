@@ -13,7 +13,7 @@
 .plan::backdrop {background:#04142bc9;backdrop-filter:blur(7px)}
 body:has(.plan[open]){overflow:hidden}
 .plan>div {position:relative;padding:20px clamp(10px,4vw,26px) 24px;text-align:center}
-.plan button {position:absolute;top:9px;right:8px;cursor:pointer;padding:13px}
+.plan>div>button {position:absolute;top:9px;right:8px;cursor:pointer;padding:13px}
 .plan h2 {font:700 24px var(--font-serif);letter-spacing:.12em}
 .plan p {font:14px var(--font-sans);color:#d1e5ff;margin:6px 0 10px}
 .roof {clip-path:polygon(0 100%,9% 20%,32% 20%,32% 0,36% 0,36% 20%,42% 20%,50% 0,58% 20%,91% 20%,100% 100%);background:repeating-linear-gradient(90deg,#365c97,#294377 13px);font-size:24px;line-height:36px;border-bottom:3px solid #ddb774}
@@ -40,4 +40,12 @@ body:has(.plan[open]){overflow:hidden}
 }
 @keyframes unfold {from{opacity:0;transform:translateY(14px) scale(.95)}}
 @keyframes lights {from{filter:brightness(.38) saturate(.4)}}
-
+.stairs {position:relative;overflow:hidden;cursor:pointer}
+.stairs span[data-peek] {position:absolute;left:13%;width:74%;top:10%;height:100%;display:grid;place-items:center}
+.stairs span[data-peek="1"] {top:54%}
+.stairs span[data-peek="2"] {top:31%;rotate:12deg}
+.stairs svg {max-height:100%}
+@media(prefers-reduced-motion:no-preference){
+  .stairs span[data-peek] {animation:hideaway .38s cubic-bezier(.2,.8,.4,1.4)}
+}
+@keyframes hideaway {from {translate:0 45%}}

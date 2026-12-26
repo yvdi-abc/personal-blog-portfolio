@@ -1,9 +1,9 @@
 import { CatHead, Supper } from "./Fufu";
 
-export function Kitten({path, hat, sleepy=false, supper=false}:{path:string;hat:boolean;sleepy?:boolean;supper?:boolean}) {
+export function Kitten({path, hat, sleepy=false, supper=false,mood=0}:{path:string;hat:boolean;sleepy?:boolean;supper?:boolean;mood?:number}) {
   return <svg viewBox={supper?"53 -15 135 136":"42 -13 141 126"} aria-hidden="true" fill="none" stroke="#392f30" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
     <path d="M78 103q33-45 71 0" fill="#2865a1"/>
-    <CatHead sleepy={sleepy} topHat={!hat&&!path.startsWith("/projects")}/>
+    <CatHead mood={mood} sleepy={sleepy} topHat={!hat&&!path.startsWith("/projects")}/>
     <path d="M96 86L114 93L130 86V104L114 98L96 104Z" fill="#4c87db"/>
     <circle cx="114" cy="95" r="5" fill="#ffde86"/>
     {path.startsWith("/blog") && <g strokeWidth="4"><circle cx="92" cy="57" r="14"/><circle cx="135" cy="57" r="14"/><path d="M106 56h15"/></g>}

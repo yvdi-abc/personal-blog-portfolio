@@ -71,7 +71,7 @@ export default function CatJournal({links,path,open,close,hat,setHat}:Props){
       <h2>芙芙猫的串门手账</h2>
       <div className={s.story}>
         <button aria-label="摸摸芙芙猫" className={s.pet} onClick={()=>{ if(pets===2) wear(true); setPets(p=>p+1); }}>
-          <Kitten supper key={pets} path={path} hat={hat} sleepy={sleepy}/>
+          <Kitten supper mood={pets%4} key={pets} path={path} hat={hat} sleepy={sleepy}/>
           {pets>0 && <span key={"heart"+pets}>♥</span>}
         </button>
         <p aria-live="polite">{line}</p>

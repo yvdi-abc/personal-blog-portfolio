@@ -195,7 +195,7 @@ export default function Room({title,date}:{title:string;date:string}) {
           <b>小抽屉</b>
         </button>
         <button className={s.cat} style={{left:spot.x+"%",top:spot.y+"%"}} key={cat} onClick={findCat} aria-label="找到芙芙猫">
-          <Kitten path="/" hat={hat} sleepy={sleeping} supper/><b>芙芙猫</b>
+          <Kitten path="/" hat={hat} sleepy={sleeping} mood={bites%4} supper/><b>芙芙猫</b>
         </button>
       </div>
     </div>

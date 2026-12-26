@@ -70,7 +70,7 @@ export default function BlogIndex({ allPosts }: { allPosts: Post[] }) {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="搜索文章标题或内容..."
-            className="w-full pl-12 pr-4 py-3 rounded-2xl glass border-none outline-none text-slate-900 dark:text-white placeholder-slate-400 transition-all focus:ring-2 focus:ring-purple-500"
+            className="w-full pl-12 pr-4 py-3 rounded-2xl glass border-none outline-none text-slate-900 dark:text-white placeholder-slate-400 transition-all focus:ring-2 focus:ring-blue-800"
           />
         </div>
 
@@ -83,7 +83,7 @@ export default function BlogIndex({ allPosts }: { allPosts: Post[] }) {
                 onClick={() => setSelectedTag(tag)}
                 className={`px-4 py-2 rounded-xl font-medium text-sm transition-all ${
                   selectedTag === tag
-                    ? 'bg-purple-500 text-white shadow-lg shadow-purple-500/25'
+                    ? 'bg-blue-800 text-white shadow-lg shadow-blue-800/25'
                     : 'glass text-slate-700 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-700/80'
                 }`}
               >
@@ -99,7 +99,7 @@ export default function BlogIndex({ allPosts }: { allPosts: Post[] }) {
               onClick={() => setSortBy('date')}
               className={`px-4 py-2 rounded-xl font-medium text-sm transition-all flex items-center gap-2 ${
                 sortBy === 'date'
-                  ? 'bg-purple-500 text-white'
+                  ? 'bg-blue-800 text-white'
                   : 'glass text-slate-700 dark:text-slate-300'
               }`}
             >
@@ -110,7 +110,7 @@ export default function BlogIndex({ allPosts }: { allPosts: Post[] }) {
               onClick={() => setSortBy('title')}
               className={`px-4 py-2 rounded-xl font-medium text-sm transition-all flex items-center gap-2 ${
                 sortBy === 'title'
-                  ? 'bg-purple-500 text-white'
+                  ? 'bg-blue-800 text-white'
                   : 'glass text-slate-700 dark:text-slate-300'
               }`}
             >

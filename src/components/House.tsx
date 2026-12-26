@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, KeyRound } from "lucide-react";
 import { Kitten } from "./Kitten";
 import s from "./House.module.css";
@@ -48,9 +48,11 @@ export default function House({variant="sign"}:{variant?:"sign"|"home"|"nav"|"ro
   const path=usePathname();
 
   const current=rooms.findIndex(([url])=>path===url || path.startsWith(url+"/"));
+  const [ready,setReady]=useState(false);
+  useEffect(()=>setReady(true),[]);
   const here=rooms[current]||rooms[3];
   return <>
-    <button type="button" className={s[variant]} aria-haspopup="dialog" aria-label="打开芙宁娜的家地图" onClick={()=>window.dispatchEvent(new Event("house-map"))}>
+    <button type="button" className={s[variant]} disabled={!ready} aria-haspopup="dialog" aria-label="打开芙宁娜的家地图" onClick={()=>window.dispatchEvent(new Event("house-map"))}>
       {variant==="sign"&&<span className={s.vignette}><Miniature index={current<0?3:current}/></span>}
       {variant==="nav"?"芙宁娜的家":variant==="room"?<KeyRound size={18}/>:variant==="menu"?"逛逛芙宁娜的家":variant==="home"?"芙宁娜的家":here[1]}
       {variant!=="room"&&<KeyRound size={16}/>}
@@ -60,10 +62,11 @@ export default function House({variant="sign"}:{variant?:"sign"|"home"|"nav"|"ro
 
 export function HousePlan(){
   const path=usePathname();
+  const [peek,setPeek]=useState(0);
   const ref=useRef<HTMLDialogElement>(null);
   const here=rooms.find(([url])=>path===url||path.startsWith(url+"/"))||rooms[3];
   useEffect(()=>{
-    const open=()=>ref.current?.showModal();
+    const open=()=>{setPeek(0);ref.current?.showModal()};
     window.addEventListener("house-map",open);
     return ()=>window.removeEventListener("house-map",open);
   },[]);
@@ -72,14 +75,16 @@ export function HousePlan(){
       <div>
         <button type="button" aria-label="收起地图" onClick={()=>ref.current?.close()}><X size={19}/></button>
         <h2>芙宁娜的家</h2>
-        <p>你在{here[1]}。想去哪间？</p>
+        <p aria-live="polite">{peek?["","嘘。楼梯底下藏着谁？","耳朵露出来了。","呀，被你发现了！"][peek]:"你在"+here[1]+"。想去哪间？"}</p>
         <div className={s.roof}>✦</div>
         <nav aria-label="房间地图">
           {rooms.map(([url,title,label],i)=><Link href={url} key={url} prefetch={false} aria-current={here[0]===url?"page":undefined} onClick={()=>ref.current?.close()}>
-            <Miniature index={i}/>{i===7&&<span><Kitten path="/" hat={false} supper/></span>}
+            <Miniature index={i}/>{i===7&&!peek&&<span><Kitten path="/" hat={false} supper/></span>}
             <strong>{title}</strong><small>{label}</small>
           </Link>)}
-          <div className={s.stairs} aria-hidden="true">✧</div>
+          <button type="button" className={s.stairs} aria-label="敲敲楼梯" onClick={()=>setPeek((peek+1)%4)}>
+            {peek?<span key={peek} data-peek={peek}><Kitten path="/" hat={false} supper mood={[0,3,2,1][peek]}/></span>:<span>✧</span>}
+          </button>
         </nav>
       </div>
     </dialog>

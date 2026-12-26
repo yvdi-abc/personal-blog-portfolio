@@ -2,9 +2,10 @@ import s from "./Ferry.module.css";
 
 // Drawn in the reference's 960-unit coordinate system. Keep the face aligned
 // with the existing glasses, headphones and collectible hats.
-export function CatHead({sleepy=false,topHat=true}:{sleepy?:boolean;topHat?:boolean}){
+export function CatHead({sleepy=false,topHat=true,mood=0}:{sleepy?:boolean;topHat?:boolean;mood?:number}){
   return <g transform="translate(48 -19) scale(.143)" strokeWidth="14" strokeLinejoin="round" strokeLinecap="round" stroke="#1f315a" fill="#fbfdff">
     <g className={s.head}>
+      {mood===1&&<path d="M128 306L141 342L180 356L142 370L124 409L110 371L70 356L110 343Z" fill="#ffe08d" stroke="#946534"/>}
       <path d="M215 430Q201 298 233 211L390 240Q573 161 740 367L853 407L811 484Q964 583 876 611Q980 686 866 697Q899 774 804 777Q860 698 819 620Q826 680 730 695Q666 733 742 752Q681 795 662 721Q561 699 615 792L304 772L249 711Q85 682 139 585Z"/>
       <path className={s.ears} fill="#f5baca" stroke="#80abe4" d="M223 372L239 246L294 346ZM753 429L829 429L795 519Z"/>
       <path stroke="none" fill="#accbf0" d="M180 601Q204 660 300 623L372 706Q290 689 271 739Q151 711 180 601M502 709Q608 654 657 550Q693 662 601 684Q720 685 732 599Q758 722 588 709L569 755Z"/>
@@ -13,11 +14,18 @@ export function CatHead({sleepy=false,topHat=true}:{sleepy?:boolean;topHat?:bool
       {sleepy?<path d="M291 561Q315 591 350 568M483 580Q512 610 542 582" fill="none"/>:
         <g className={s.eyes} strokeWidth="16">
           <ellipse cx="324" cy="546" rx="29" ry="47" fill="#398ed5" stroke="none"/>
+          {mood===1?<path d="M551 543L484 568L548 585" fill="none" stroke="#45378a"/>:<g>
           <ellipse cx="513" cy="568" rx="31" ry="47" fill="#594bac" stroke="none"/>
+          <path d="M530 555L547 534" stroke="#594bac"/></g>}
+          {mood===3&&<g stroke="white" strokeWidth="19"><path d="M313 523h4M503 547h4"/></g>}
           <path d="M306 540L298 516M323 520L319 497" stroke="#398ed5"/>
-          <path d="M530 555L547 534" stroke="#594bac"/>
         </g>}
-      <path d="M386 621Q397 615 409 625L433 621L444 608M433 621L430 647" stroke="#ad554d" fill="none" strokeWidth="11"/>
+      {mood===1?<path d="M370 612Q404 626 452 610Q413 705 370 612" stroke="#9e504d" fill="#ff9b92"/>:
+       mood===2?<g stroke="#c67164" strokeWidth="10" fill="#ffd4ca">
+         <path d="M310 601Q236 655 327 672M527 608Q599 650 504 680"/>
+         <path d="M388 627L408 618L431 630" fill="none"/>
+       </g>:mood===3?<ellipse cx="406" cy="632" rx="17" ry="22" fill="#ffa994" stroke="#904945"/>:
+       <path d="M386 621Q397 615 409 625L433 621L444 608M433 621L430 647" stroke="#ad554d" fill="none" strokeWidth="11"/>}
       <path d="M208 427Q243 270 406 235Q585 188 718 398Q864 560 790 667L765 686Q798 590 700 573Q790 715 675 723Q739 687 650 565Q642 657 532 641Q593 629 580 552Q484 543 413 436Q427 535 466 574Q365 534 357 403Q278 534 192 532L212 505Q153 515 133 458Q186 484 208 427Z"/>
       <path d="M179 514Q268 490 325 354Q292 478 179 514M426 338Q535 455 665 451Q545 513 426 338M586 553Q675 637 538 643Q611 610 586 553" fill="#b6d8fb" stroke="none"/>
       <path d="M334 325Q387 265 417 301Q386 291 334 325M466 307Q490 274 537 337Z" fill="#2c4378" strokeWidth="8"/>

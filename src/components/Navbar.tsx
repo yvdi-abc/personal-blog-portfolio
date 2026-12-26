@@ -110,7 +110,7 @@ export default function Navbar() {
     </div>;
   });
 
-  const cat = <button className={s.visit} aria-label="打开三花的串门手账" title="三花的串门手账"
+  const cat = <button className={s.visit} aria-label="打开芙芙猫的串门手账" title="芙芙猫的串门手账"
     onClick={() => { modal.current?.close(); setJournal(true); }}>
     <Kitten key={pathname} path={pathname} hat={hat}/>
   </button>;

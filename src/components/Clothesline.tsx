@@ -26,7 +26,7 @@ export default function Clothesline({ count }: { count:number }) {
       </svg>
       <span aria-live="polite">{!gust?"借点风":gust%3===0?"谁的袜子！":"呼——"}</span>
     </button>
-    {gust>0 && gust%3===0 && <svg className={s.sock} viewBox="0 0 64 70" aria-label="三花的鱼骨袜" role="img">
+    {gust>0 && gust%3===0 && <svg className={s.sock} viewBox="0 0 64 70" aria-label="芙芙猫的鱼骨袜" role="img">
       <path d="M24 6h31v48q-1 13-16 12H15Q2 65 5 54q1-7 19-12z" fill="#f9e5bf" stroke="#64382d" strokeWidth="3"/>
       <path d="M25 13h28M25 20h28" stroke="#cc5646" strokeWidth="4"/>
       <path d="M30 35h16l4-4v8l-4-4m-9-4v8m5-8v8" fill="none" stroke="#536965" strokeWidth="2"/>

@@ -64,14 +64,14 @@ export default function CatJournal({links,path,open,close,hat,setHat}:Props){
   const line = pets===0 ? (night?"嘘……白天再来叫我。":notes[place||"/"])
     : pets===1 ? "嗯？" : pets===2 ? "再摸一下，给你看个宝贝。" :
     pets===3 ? "是我的鱼！别吃，是帽子。" : ["呼噜噜……","好啦，换我摸你。","喵。"][pets%3];
-  return <dialog ref={ref} className={s.book} aria-label="三花的串门手账" onClose={close}
+  return <dialog ref={ref} className={s.book} aria-label="芙芙猫的串门手账" onClose={close}
     onClick={e=>{ if(e.target===e.currentTarget) ref.current?.close(); }}>
     <div>
       <button className={s.close} aria-label="收起手账" onClick={()=>ref.current?.close()}><X size={20}/></button>
-      <h2>三花的串门手账</h2>
+      <h2>芙芙猫的串门手账</h2>
       <div className={s.story}>
-        <button aria-label="摸摸三花" className={s.pet} onClick={()=>{ if(pets===2) wear(true); setPets(p=>p+1); }}>
-          <Kitten key={pets} path={path} hat={hat} sleepy={sleepy}/>
+        <button aria-label="摸摸芙芙猫" className={s.pet} onClick={()=>{ if(pets===2) wear(true); setPets(p=>p+1); }}>
+          <Kitten supper key={pets} path={path} hat={hat} sleepy={sleepy}/>
           {pets>0 && <span key={"heart"+pets}>♥</span>}
         </button>
         <p aria-live="polite">{line}</p>

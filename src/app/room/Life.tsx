@@ -27,10 +27,10 @@ export default function Life({say,season}:{say:(line:string)=>void;season:number
   }
   function water(){
     const d=new Date(), today=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
-    if(today===book.last) return say("土还是湿的。三花把水壶推远了一点。");
+    if(today===book.last) return say("土还是湿的。芙芙猫把水壶推远了一点。");
     const days=Math.min(3,book.days+1);
     const saved=keep({...book,days,last:today});
-    say(saved?["","冒出两片小叶子，明天再来浇水吧。","有花苞了！三花闻了闻。","开花了，今天的茶桌就用它作伴。"][days]:"浇好啦。浏览器没能保存生长记录。");
+    say(saved?["","冒出两片小叶子，明天再来浇水吧。","有花苞了！芙芙猫闻了闻。","开花了，今天的茶桌就用它作伴。"][days]:"浇好啦。浏览器没能保存生长记录。");
   }
   return <>
     <button className={s.pot} onClick={water} aria-label="给盆栽浇水">

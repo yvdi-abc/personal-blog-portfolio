@@ -1,7 +1,7 @@
-import { CatHead } from "./BoatCat";
+import { CatHead, Supper } from "./Fufu";
 
-export function Kitten({path, hat, sleepy=false}:{path:string;hat:boolean;sleepy?:boolean}) {
-  return <svg viewBox="42 -10 141 123" aria-hidden="true" fill="none" stroke="#392f30" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+export function Kitten({path, hat, sleepy=false, supper=false}:{path:string;hat:boolean;sleepy?:boolean;supper?:boolean}) {
+  return <svg viewBox={supper?"53 -15 135 136":"42 -13 141 126"} aria-hidden="true" fill="none" stroke="#392f30" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
     <path d="M78 103q33-45 71 0" fill="#2865a1"/>
     <CatHead sleepy={sleepy} topHat={!hat&&!path.startsWith("/projects")}/>
     <path d="M96 86L114 93L130 86V104L114 98L96 104Z" fill="#4c87db"/>
@@ -16,6 +16,6 @@ export function Kitten({path, hat, sleepy=false}:{path:string;hat:boolean;sleepy
     {path.startsWith("/timeline") && <g fill="#f4c45b"><circle cx="114" cy="96" r="14"/><path d="M114 87v9l6 4"/></g>}
     {path.startsWith("/about") && <path d="M94 85l19 10 21-10v22l-21-10-19 10Z" fill="#e86a57"/>}
     {hat && <g transform="rotate(-12 108 12)"><path d="M77 14Q92-7 126 9L144 0 139 24 125 17Q93 31 77 14Z" fill="#65c8c2"/><circle cx="91" cy="12" r="2" fill="#332a27"/><path d="M102 8q5 6 0 11"/></g>}
-    <path fill="#fff7e7" d="M70 96q12-15 24 0 3 13-12 13T70 96M132 96q13-15 25 0 3 13-12 13t-13-13"/>
+    {supper?<Supper/>:<path fill="#fff7e7" d="M70 96q12-15 24 0 3 13-12 13T70 96M132 96q13-15 25 0 3 13-12 13t-13-13"/>}
   </svg>;
 }

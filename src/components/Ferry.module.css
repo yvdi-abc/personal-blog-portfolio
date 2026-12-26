@@ -66,3 +66,14 @@ body:has(.lake[open], .print[open]) { overflow:hidden; }
 .ferry:focus-visible .cat { filter:drop-shadow(0 0 6px #fff7b9); }
 .flock { position:absolute; width:min(14vw,128px); top:35%; left:24%; opacity:.65; }
 @media(max-width:600px){.flock { top:32%; left:15%; width:20vw; } }
+
+@media(prefers-reduced-motion:no-preference) {
+  .fork {transform-origin:236px 790px;animation:nibble 5.6s ease-in-out infinite}
+  .sway {transform-origin:588px 964px;animation:flick 2.4s ease-in-out infinite alternate}
+}
+@keyframes nibble {0%,55%,92%,100%{transform:rotate(0)}68%,78%{transform:rotate(52deg) translate(10px,15px)}}
+@keyframes flick {to{transform:rotate(-13deg)}}
+@media(prefers-reduced-motion:no-preference) {
+  .ears {transform-origin:522px 413px;animation:listen 6.3s ease infinite}
+}
+@keyframes listen {0%,66%,74%,100%{transform:none}70%{transform:scaleY(.84)}}
